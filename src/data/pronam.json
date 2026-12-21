@@ -1,0 +1,390 @@
+{
+ "meta": {
+  "documento": "PRONAM Hipertensión Arterial Sistémica, 2a edición",
+  "actualizacion": "Actualización aprobada por el Consejo de Salubridad General en su Primera Sesión Ordinaria 2026, el día 06 de marzo de 2026.",
+  "tipo": "PRONAM (no es una Guía de Práctica Clínica)",
+  "paginacion": "pagina_impresa = pagina_pdf - 3 (el PDF tiene 3 páginas previas sin numerar)"
+ },
+ "fragmentos": [
+  {
+   "id": "introduccion",
+   "seccion": "I",
+   "tema": "Introducción y epidemiología",
+   "tags": "prevalencia mortalidad ensanut epidemiologia",
+   "pagina_impresa": 1,
+   "pagina_pdf": 4,
+   "origen": "texto del PDF",
+   "texto": "I. INTRODUCCIÓN Este PRONAM es un instrumento resumido, de fácil consulta y basado en evidencia científica, que permitirá disminuir la variabilidad de la práctica clínica sobre el diagnóstico y tratamiento de la Hipertensión arterial sistémica en el primer nivel de atención.\nLas enfermedades no transmisibles (ENT) ocupan los primeros lugares como causa de morbimortalidad en el mundo; el estudio de la Carga Global de la Enfermedad 2019 reportó que la Hipertensión arterial sistémica (HAS) es un importante factor de riesgo (FR) para enfermedades cardiovasculares (CV) y la principal causa de años de vida ajustados por discapacidad (AVAD), con una prevalencia estimada del 31 %. En México, se han incrementado las tasas de mortalidad por HAS de 16.4 a 18.7 por 100 000 habitantes (ENSANUT 2022). La prevalencia de personas que viven con HAS fue de 29.9 %; el 17.7 % tenían diagnóstico previo y de ellos el 82.5 % tenía tratamiento farmacológico, aunque solo el 57.4 % lograron metas de control (cascada de la HAS)."
+  },
+  {
+   "id": "fisiopatologia",
+   "seccion": "II",
+   "tema": "Fisiopatología",
+   "tags": "esencial primaria secundaria etiologia",
+   "pagina_impresa": 1,
+   "pagina_pdf": 4,
+   "origen": "texto del PDF",
+   "texto": "II. FISIOPATOLOGÍA El 90 % de los enfermos que viven con HAS presentan la forma esencial o primaria, de etiología multifactorial y cuya fisiopatología involucra interacciones complejas entre múltiples sistemas (vascular, renal, nervioso, endocrino) y la asociación con diversos factores genéticos, conductuales, ambientales, socioeconómicos y psicológicos. La hipertensión secundaria en la que existe una causa identificable (cardiovascular, renal, endocrina, metabólica, respiratoria, neoplásica, entre otras) representa el 10 % de los casos."
+  },
+  {
+   "id": "repercusion",
+   "seccion": "III",
+   "tema": "Repercusión clínica y daño a órgano blanco",
+   "tags": "complicaciones organo blanco cardiaco cerebral renal retinopatia",
+   "pagina_impresa": "1-2",
+   "pagina_pdf": "4-5",
+   "origen": "texto del PDF",
+   "texto": "III. REPERCUSIÓN CLÍNICA La HAS tiene como consecuencia a largo plazo el daño a diferentes órganos blanco: cardíaco (hipertrofia ventricular, fibrilación auricular, dilatación de cavidades), cerebral (lesiones en sustancia blanca, microinfartos, microhemorragias, atrofia cerebral, alteraciones cognitivas), vascular (aterosclerosis, calcificación y rigidez vascular), renal (hipertensión y esclerosis glomerular, albuminuria, reducción del filtrado glomerular estimado), ocular (retinopatía hipertensiva) y de la microcirculación (disfunción endotelial,\nincremento de la vasorreactividad, remodelado vascular, fibrosis, inflamación e incremento de las resistencias periféricas).\nDe no recibir tratamiento adecuado y siguiendo el curso del síndrome cardiorrenal metabólico, puede conducir a desenlaces CV (infarto del miocardio, insuficiencia cardíaca), cerebrovasculares (evento vascular cerebral isquémico o hemorrágico) y renales (enfermedad renal crónica) e incluso la muerte."
+  },
+  {
+   "id": "tamizaje",
+   "seccion": "IV",
+   "tema": "Tamizaje",
+   "tags": "tamizaje deteccion cada 3 años menores de 40 mayores de 40",
+   "pagina_impresa": 2,
+   "pagina_pdf": 5,
+   "origen": "texto del PDF",
+   "texto": "IV. TAMIZAJE La detección oportuna de HAS es fundamental para modificar el pronóstico de la enfermedad, ya que puede ser asintomática en las primeras fases. Se recomienda medir la presión arterial (PA): a) Al menos cada 3 años en menores de 40 años y sin FR. b) Al menos 1 vez al año en mayores de 40 años."
+  },
+  {
+   "id": "medicion_preparacion",
+   "seccion": "V",
+   "tema": "Medición: preparación del paciente",
+   "tags": "medicion toma tecnica reposo cafe fumar brazalete",
+   "pagina_impresa": 2,
+   "pagina_pdf": 5,
+   "origen": "texto + transcripción de figura/tabla",
+   "texto": "V. MEDICIÓN Recomendaciones. Antes de la medición: favorecer un ambiente tranquilo, permanecer 5 minutos en reposo, se sugiere evitar fumar, comer, tomar café o hacer ejercicio al menos 30 min previos a la toma de la presión arterial. Seguir todos los pasos de la Figura 1.\n Figura 1. Toma adecuada de la presión arterial\n\nTranscripción de la Figura 1 (imagen): preferir dispositivos automáticos validados. 1 No conversar. 2 Apoyar la espalda. 3 Tener la vejiga vacía. 4 Apoyar los pies. 5 No cruzar las piernas. 6 Apoyar el brazo a la altura del corazón. 7 Usar el tamaño de brazalete adecuado. 8 Colocar el brazalete en el brazo sin ropa."
+  },
+  {
+   "id": "medicion_consultorio",
+   "seccion": "V",
+   "tema": "Medición en consultorio",
+   "tags": "medicion consultorio tres veces promedio ambos brazos hipotension ortostatica arritmia pulso",
+   "pagina_impresa": 3,
+   "pagina_pdf": 6,
+   "origen": "texto del PDF",
+   "texto": "La medición puede ser manual por auscultación, siendo preferente el hacerla con dispositivos automáticos validados. Si el pulso es regular utilizar dispositivos automáticos o aneroide, si es irregular utilizar solo equipo aneroide. Tres escenarios posibles: consultorio, domicilio o con monitoreo ambulatorio de presión arterial. Consultorio: medir PA 3 veces con (1-2 minutos de diferencia) y promediar últimas 2 lecturas. Obtener más registros si las lecturas difieren por > 10 mmHg. Medir PA en ambos brazos para detectar diferencias en la primera visita. Registrar frecuencia cardíaca y excluir arritmia por palpación del pulso. Evaluar presencia de hipotensión ortostática (caída en presión arterial sistólica (PAS) de 20 mmHg y 10 mmHg en presión arterial diastólica (PAD) entre 1-3 min al ponerse de pie tras haber permanecido sentado al menos 5 min)."
+  },
+  {
+   "id": "medicion_domicilio",
+   "seccion": "V",
+   "tema": "Medición en domicilio",
+   "tags": "medicion domicilio automatico bitacora",
+   "pagina_impresa": 3,
+   "pagina_pdf": 6,
+   "origen": "texto del PDF",
+   "texto": "Domicilio: medir PA 2 veces con dispositivo automático validado (1 o 2 minutos de diferencia) realizar promedio de mediciones, anotar registros 2 veces por día (mañana y noche) y de al menos 3 de 7 días/semana; mostrar bitácora a su médico en siguiente visita."
+  },
+  {
+   "id": "medicion_mapa",
+   "seccion": "V",
+   "tema": "Monitoreo ambulatorio (MAPA)",
+   "tags": "mapa monitoreo ambulatorio 24 horas",
+   "pagina_impresa": 3,
+   "pagina_pdf": 6,
+   "origen": "texto del PDF",
+   "texto": "Monitoreo ambulatorio de la presión arterial (sólo si es factible): Medición de PA con dispositivo automatizado, durante 24 horas, mide PA en intervalos de 15-30 minutos durante el día y de 30-60 min por la noche. Requiere 70 % de los registros de PA. Se recomienda conjuntar con un diario de actividades del paciente, ingesta de medicamentos y horas de sueño."
+  },
+  {
+   "id": "diagnostico",
+   "seccion": "VI",
+   "tema": "Diagnóstico: definición de HAS",
+   "tags": "diagnostico definicion confirmacion 140 90 130 80 diabetes dislipidemia enfermedad renal",
+   "pagina_impresa": 3,
+   "pagina_pdf": 6,
+   "origen": "texto del PDF",
+   "texto": "VI. DIAGNÓSTICO La HAS se define como una PA sistólica confirmada en el consultorio ≥140 o una PA diastólica ≥ 90 mmHg. Se recomienda la confirmación con mediciones fuera de consultorio (monitoreo domiciliario o MAPA) o al menos con una repetición en visita posterior (Tabla 1).\nEn personas con diabetes, dislipidemia, enfermedad renal crónica y daño a órganos blanco la HAS se define como una PA sistólica ≥ 130 o una PA diastólica ≥ 80."
+  },
+  {
+   "id": "tabla1",
+   "seccion": "VI",
+   "tema": "Tabla 1. Clasificación y puntos de corte",
+   "tags": "clasificacion normal limitrofe sistolica pura diastolica pura bata blanca enmascarada puntos de corte",
+   "pagina_impresa": "3-4",
+   "pagina_pdf": "6-7",
+   "origen": "texto del PDF",
+   "texto": "Tabla 1. Clasificación y puntos de corte en hipertensión arterial sistémica\n\nCategoría | Presión sistólica (mmHg) | Presión Diastólica (mmHg)\n\nNormal | ≤ 120 | ≤ 79\nLimítrofe | 120-139 | 80-89\nHAS | ≥ 140 | ≥ 90\nHAS con DT2, DLP, ERC o DOB | ≥ 130 | ≥ 80\nHAS sistólica pura | ≥ 140 | ≤ 90\nHAS diastólica pura | ≤ 140 | ≥ 90\nMonitoreo domiciliario de\n≥ 135 | ≥ 85\nPresión arterial\nHAS en MAPA durante 24 h | ≥ 130 | ≥ 80\nHAS en MAPA durante noche | ≥ 120 | ≥ 70\nHAS de bata blanca | ≥ 140 en consultorio | < 90 en casa\n\n<140 en casa\nHAS enmascarada | <140 en consultorio ≥140 en | <90 en consultorio ≥90 en casa\ncasa\n\nHAS: hipertensión arterial sistémica • DT2: diabetes tipo 2 • DLP: dislipidemia • ERC: enfermedad renal crónica, DOB: daño a\nórgano blanco • MAPA: monitoreo ambulatorio de presión arterial"
+  },
+  {
+   "id": "historia_clinica",
+   "seccion": "VI",
+   "tema": "Historia clínica",
+   "tags": "historia clinica antecedentes estilo de vida sintomas",
+   "pagina_impresa": 4,
+   "pagina_pdf": 7,
+   "origen": "texto del PDF",
+   "texto": "Historia clínica: Antecedentes heredo familiares y personales de: HAS, enfermedad cardiovascular y cerebrovascular, enfermedad renal crónica, factores de riesgo cardiovascular tradicionales y sexo específico. Estilo de vida: consumo elevado de sal y grasas, actividad física (frecuencia e intensidad), estrés, consumo de tabaco y alcohol y otras drogas. Síntomas y signos de daño a órgano blanco: angina, disnea, edemas, déficit neuromotor, claudicación intermitente."
+  },
+  {
+   "id": "examen_fisico",
+   "seccion": "VI",
+   "tema": "Examen físico",
+   "tags": "examen fisico exploracion fondo de ojo carotidas peso talla",
+   "pagina_impresa": 4,
+   "pagina_pdf": 7,
+   "origen": "texto del PDF",
+   "texto": "Examen físico: Medición de PA, peso, talla, circunferencia abdominal, índice de masa corporal, fondo de ojo, auscultación de carótidas (soplos), examen de tiroides, examen cardíaco y pulmonar: ritmo y frecuencia cardiaca, reforzamiento del segundo ruido, soplos y estertores; examen de abdomen buscando masas palpables, pulsación anormal de aorta, soplos abdominales; palpación de extremidades en búsqueda de edema, amplitud pulsos, medición de índice tobillo brazo, evaluación neurológica."
+  },
+  {
+   "id": "laboratorio",
+   "seccion": "VI",
+   "tema": "Laboratorio y gabinete",
+   "tags": "laboratorio estudios biometria glucosa creatinina potasio perfil lipidico ecg tfg hba1c",
+   "pagina_impresa": 4,
+   "pagina_pdf": 7,
+   "origen": "texto del PDF",
+   "texto": "Laboratorio y Gabinete: Biometría hemática, examen general de orina (EGO) en búsqueda de microalbuminuria, química sanguínea (glucosa, urea, creatinina); sodio, potasio, calcio, ácido úrico y hemoglobina glucosilada (HbA1c). Cálculo de la tasa de filtración glomerular, perfil lipídico: colesterol total, colesterol de baja densidad (c-LDL), colesterol de alta densidad (c-HDL), triglicéridos. Otros estudios recomendados: electrocardiograma (ECG), telerradiografía de tórax."
+  },
+  {
+   "id": "tabla2_dob",
+   "seccion": "VI",
+   "tema": "Tabla 2. Indicadores de daño a órgano blanco",
+   "tags": "daño organo blanco ecg ecocardiografia tfg albuminuria retinopatia indice tobillo brazo",
+   "pagina_impresa": 5,
+   "pagina_pdf": 8,
+   "origen": "texto del PDF",
+   "texto": "Tabla 2. Indicadores de Daño a Órgano Blanco\n● Rigidez arterial: presión pulso (en mayores de 60 años) ≥ 60 mmHg /; velocidad de onda\nde pulso carotídeo-femoral > 10 m/s.\n● Telerradiografía de tórax: cardiomegalia si el índice cardiotorácico es mayor a 0.5;\npresencia de placas de ateromatosis.\n● ECG. Crecimiento ventricular izquierdo: índice Sokolow–Lyon: si S en V1 + R en V5 >35 mm,\nR en aVL ≥11 mm; índice de Cornell: S en V3 + R en aVL >28 mm (hombres) y SV3 + R en aVL\n> 20 mm (mujeres).\n● Ecocardiografía. Crecimiento ventricular izquierdo: 1. Masa del VI/ talla (g/m2): > 50\n(hombres) > 47 (mujeres), 2. Masa VI/superficie corporal (g/m2): > 115 (hombres) > 95\n(mujeres), 3. Geometría concéntrica VI: espesor relativo de la pared ≥ 0.43.\n● TAC cardíaca: puntuación de calcio en arteria coronaria >100 unidades Agatston\n● Renal: microalbuminuria o elevación de la relación albúmina/creatinina. Daño renal\nmoderado: TFG < 60 mL/min/m2 o albuminuria ≥ 30 mg/g.\nOtros:\n● Índice tobillo/brazo < 0.9.\n● Retinopatía: hemorragias o exudados, papiledema.\n● Enfermedad cerebrovascular: EVC, ICT, hemorragia cerebral.\n● Enfermedad cardiovascular: IAM, angina, insuficiencia cardíaca, fibrilación auricular.\n● Enfermedad arterial periférica.\n\nECG: electrocardiograma • TAC: tomografía axial computarizada • VI: ventrículo izquierdo • TFG: tasa de filtración glomerular\n• EVC: enfermedad vascular cerebral • ICT: isquemia cerebral transitoria • IAM: infarto agudo de miocardio."
+  },
+  {
+   "id": "riesgo_cv",
+   "seccion": "VII",
+   "tema": "Estratificación de riesgo cardiovascular",
+   "tags": "riesgo cardiovascular hearts calculadora alto muy alto",
+   "pagina_impresa": 5,
+   "pagina_pdf": 8,
+   "origen": "texto del PDF",
+   "texto": "VII. ESTRATIFICACIÓN DE RIESGO CARDIOVASCULAR Para la estimación del riesgo cardiovascular a 10 años se sugieren utilizar las tablas o la calculadora de riesgo del protocolo HEARTS de las Américas [seleccione la opción que corresponda a México]. https://www.paho.org/cardioapp/web/#/cvrisk\nRiesgo alto: más de 2 factores de riesgo asociados (sobrepeso, obesidad, dislipidemia, tabaquismo), diabetes tipo 2, DOB (daño a órgano blanco) o mediante la calculadora de riesgo > 10 %. Muy alto riesgo: pacientes con enfermedad cardiovascular establecida, ERC (enfermedad renal crónica), enfermedad cerebrovascular. El resultado de la calculadora HEARTS, mostrará el riesgo de presentar a 10 años alguno de los siguientes: infarto de miocardio, accidente cerebrovascular o muerte cardiovascular. Se definen 5 categorías: bajo < 5 %, moderado 5-10 %; alto 10-20 %; muy alto 20 a 30 %, crítico: > 30 %."
+  },
+  {
+   "id": "no_farmacologico",
+   "seccion": "VIII",
+   "tema": "Tratamiento no farmacológico",
+   "tags": "ejercicio sal dieta peso alcohol bebidas azucaradas estilo de vida",
+   "pagina_impresa": 6,
+   "pagina_pdf": 9,
+   "origen": "texto del PDF",
+   "texto": "VIII. TRATAMIENTO\nMedidas no farmacológicas\n\nTabla 3. Recomendaciones de manejo no farmacológico\nRecomendación | Descripción | Alternativa\nDieta baja en sal. | 2-5 g al día. | 1 cucharada pequeña por día.\nDieta rica en frutas y\nPlátano, espinacas, puré de\nverduras, y alimentos\n3.5 g por día. | aguacate.\nricos en potasio.\nDieta de la Milpa.\nReducción del 5-10 % | Dieta Mediterránea.\nReducción de peso.\ndel peso inicial. | Se recomienda valoración por\nnutrición y dietética.\nEvitar ingesta de cualquier bebida\nEvitar la ingesta | No se recomienda la ingesta\nalcohólica o en su defecto una\nde alcohol. | de alcohol.\ningesta menor de 10g/día.\n\nEvitar refrescos, jugos o néctares,\nEvitar el consumo de | Tomar agua simple\nque representen más del 10 % del\nbebidas azucaradas. | 1.5 a 2 L/ día.\nrequerimiento calórico diario.\n\nEvitar el consumo de | NO INGERIR bebidas que | Tomar agua simple\nbebidas energéticas. | contengan taurina o cafeína. | 1.5 a 2 L/ día.\n\nEntrenamiento con ejercicios aeróbicos: al menos 150 min/semana de\nmoderada intensidad o 75 min/semana de alta intensidad.\n\nIncrementar actividad física diaria: mayor número de pasos/día, subir\nescaleras, caminar/andar en bicicleta. Meta 8000 - 12000 pasos diarios.\n\nEvitar sedentarismo.\n\nEntrenamiento de resistencia dinámica o isométrico: Se recomienda\ncomo complemento al entrenamiento aeróbico 2-3 veces/semana, 30\nminutos de duración."
+  },
+  {
+   "id": "algoritmo",
+   "seccion": "VIII",
+   "tema": "Figura 2. Algoritmo de tratamiento",
+   "tags": "algoritmo tratamiento terapia dual triple monoterapia estatina objetivo control referir segundo nivel mujeres edad fertil",
+   "pagina_impresa": "7-8",
+   "pagina_pdf": "10-11",
+   "origen": "texto + transcripción de figura/tabla",
+   "texto": "Transcripción del diagrama (imagen, no es texto del PDF): Medir PA en adultos >20 años. Medir riesgo cardiovascular con la calculadora HEARTS. ¿PA >140/90 mmHg o PA >130/80 mmHg en alto riesgo? No: realizar seguimiento y tamizaje. Sí: ¿fragilidad, hipotensión ortostática o ≥85 años? Sí: iniciar con monoterapia (IECA o ARA o CaA); si hay alto riesgo CV agregar estatina; si no se logra el objetivo de control en 1 mes, pasar a terapia dual. No: Paso 1, terapia dual (IECA o ARA + CaA, o IECA o ARA + diurético) a dosis media; si hay alto riesgo CV agregar estatina; a 1 mes, si se logra el objetivo continuar tratamiento y seguimiento. Paso 2: terapia dual a dosis máxima tolerada; 1 mes. Paso 3: terapia triple (IECA o ARA + CaA + diurético); 1 mes; si no se logra el objetivo, referir a segundo nivel. * Valorar uso de betabloqueadores en cardiopatía isquémica, insuficiencia cardíaca o fibrilación auricular en cualquier paso (1, 2 o 3). ** Con antecedente de enfermedad cardiovascular aterosclerosa establecida adicionar ácido acetilsalicílico. Consideraciones generales: no aplica en mujeres en edad fértil o embarazadas; preferir combinaciones a dosis fijas en un solo comprimido; verificar adherencia al tratamiento en cada consulta.\n\nFigura 2. Algoritmo de tratamiento de la HAS para el primer nivel de atención.\nPA: presión arterial • IECA: inhibidor de la enzima convertidora de angiotensina • ARA: antagonista del receptor de angiotensina • CaA: calcioantagonista • Diurético: tipo tiazídico."
+  },
+  {
+   "id": "tabla4",
+   "seccion": "VIII",
+   "tema": "Tabla 4. Antihipertensivos (monoterapia, dual y triple)",
+   "tags": "antihipertensivos dosis amlodipino enalapril clortalidona valsartan betabloqueadores medicamentos",
+   "pagina_impresa": 8,
+   "pagina_pdf": 11,
+   "origen": "texto del PDF",
+   "texto": "Medicamentos Antihipertensivos\n\nTabla 4. Antihipertensivos para uso en Monoterapia o para combinación Dual y Triple.\n\nPresentación | Dosis\nMedicamento | Cada/hrs\n(mg) | (min-máx)\nCalcioantagonistas (CaA)\nAmlodipino | 5 | 5 - 10 | 24\nFelodipino | 5 | 5 - 10 | 24\nNifedipino | 30 | 30 – 90 | 24\nInhibidores de la Enzima Convertidora de Angiotensina (IECA)\nEnalapril | 10 | 10 – 40 | 24\nLisinopril | 10 | 10-40 | 24\nRamipril | 5/10 | 5-40 | 24\nDiuréticos tiazídicos\nClortalidona | 50 | 12.5 -50 | 24\nHidroclorotiazida | 25 | 12.5 - 50 | 24\nAntagonistas del receptor de Angiotensina (ARA)\nValsartán | 80 | 80 - 320 | 24\nIrbesartán | 150/300 | 75 - 300 | 24\nTelmisartán | 40 | 40 - 80 | 24\nOlmesartán | 20/40 | 10 - 40 | 24\n*Betabloqueadores\nBisoprolol | 1.25/2.5/5/10 | 2.5 - 20 | 24\nMetoprolol | 100 | 25 - 200 | 12 o 24\nPropranolol | 10/40 | 40 - 160 | 8 o 12\nCarvedilol | 6.25/25 | 6.25-25 | 24"
+  },
+  {
+   "id": "tabla5",
+   "seccion": "VIII",
+   "tema": "Tabla 5. Combinaciones fijas",
+   "tags": "combinaciones fijas dosis dual triple perindopril olmesartan",
+   "pagina_impresa": "9-10",
+   "pagina_pdf": "12-13",
+   "origen": "texto del PDF",
+   "texto": "Tabla 5. Antihipertensivos en combinaciones fijas\n(Uso preferente)\n\nPresentación | Dosis\nMecanismo de acción | Combinaciones\n(mg) | (min-max)\n\nCandesartán +\n16/12.5 | 16/12.5\nHidroclorotiazida\n\n150/12.5\nIrbesartán +\nARA + | 300/12.5 | 150/12.5 - 300/25\nHidroclorotiazida\nDiurético | 300/25\nTiazídico\nDUAL | Olmesartán + | 20/12.5\n20/12.5 – 40/25\nHidroclorotiazida | 40/12.5\n\nTelmisartán +\n80/12.5 | 80/12.5\nHidroclorotiazida\n\n150/5\nIrbesartán + | 300/5\n150/5 – 300/10\nAmlodipino | 150/10\n300/10\nARA + CaA\n20/5\nDUAL | Olmesartán +\n40/5 | 20/5 – 40/10\nAmlodipino\n40/10\n\nValsartán + | 160/5\n160/5 - 320/10\nAmlodipino | 320/10\n\nIECA + CaA | Perindopril + | 5/5\n5/5 – 10/10\nDUAL | Amlodipino | 10/5\n\nPerindopril + | 5/1.25\nIECA + Diurético | 2.5/0.62 - 10/2.5\nIndapamida | 10/2.5\n\nValsartán +\n160/5/12.5\nAmlodipino + | 160/5/12.5 - 320/10/25\n320/10/25\nHidroclorotiazida\nARA + CaA + Diurético\nTRIPLE | Olmesartán +\n40/5/ 12.5\nAmlodipino +\n40/10/12.5 | 40/5/12.5 – 40/10/25\nHidroclorotiazida\n40/10/25\n\nPerindopril + | 5/5/1.25\nIECA + CaA + Diurético\nAmlodipino + | 10/5/2.5 | 5/5/1.25 – 10/10/2.5\nTRIPLE\nIndapamida | 10/10/2.5\n\nIECA: inhibidores de enzima convertidora de angiotensina • CaA: calcioantagonista • ARA: antagonista de receptor de\nangiotensina"
+  },
+  {
+   "id": "terapia_objetivo",
+   "seccion": "VIII",
+   "tema": "Terapia inicial y objetivo de PA",
+   "tags": "monoterapia terapia dual objetivo 130/80 fragiles rockwood hipotension ortostatica",
+   "pagina_impresa": 10,
+   "pagina_pdf": 13,
+   "origen": "texto del PDF",
+   "texto": "La monoterapia debe evitarse como parte del tratamiento recomendado, ya que para lograr optimizar el control de la hipertensión y, al mismo tiempo evitar los efectos secundarios de las dosis altas de los fármacos antihipertensivos, la evidencia recomienda iniciar con terapia dual y escalar a terapia triple si es necesario. La monoterapia puede estar indicada en adultos mayores frágiles (desde 5 o 6 puntos en la escala de fragilidad de Rockwood) o en pacientes con hipotensión ortostática.\n UN OBJETIVO DE PA < 130/80 ES DESEABLE PARA TODOS LOS PACIENTES QUE VIVEN CON HIPERTENSIÓN\nUna vez que se han alcanzado los valores objetivos de PA, debe continuar el tratamiento establecido, así como el seguimiento del paciente."
+  },
+  {
+   "id": "tabla6",
+   "seccion": "VIII",
+   "tema": "Tabla 6. Medicamentos adicionales (estatinas y ácido acetilsalicílico)",
+   "tags": "estatina atorvastatina rosuvastatina acido acetilsalicilico alto riesgo",
+   "pagina_impresa": 10,
+   "pagina_pdf": 13,
+   "origen": "texto + transcripción de figura/tabla",
+   "texto": "Tabla 6. Medicamentos adicionales recomendados\n\nPACIENTES CON ALTO RIESGO CARDIOVASCULAR\nMEDICAMENTOS\nCON enfermedad | SIN enfermedad\nADICIONALES\ncardiovascular | cardiovascular\nestablecida | establecida\n\nÁcido acetilsalicílico 100 mg | ✓\nEstatina de alta intensidad | ✓\nEstatina de moderada\nintensidad\n✓\n\nEstatinas/ Intensidad | % Reducción LDL | Fármacos y Dosis\nAtorvastatina 40-80 mg\nAlta Intensidad | > 50 %\nRosuvastatina 20-40 mg\n\nAtorvastatina 10-20 mg\nModerada Intensidad | 30-49 %\nRosuvastatina 5-10 mg\n\nLectura de la tabla (imagen): CON enfermedad cardiovascular establecida: ácido acetilsalicílico 100 mg y estatina de alta intensidad. SIN enfermedad cardiovascular establecida: estatina de moderada intensidad."
+  },
+  {
+   "id": "vacunacion",
+   "seccion": "VIII",
+   "tema": "Vacunación",
+   "tags": "vacunacion influenza covid neumococo",
+   "pagina_impresa": "10-11",
+   "pagina_pdf": "13-14",
+   "origen": "texto del PDF",
+   "texto": "Vacunación\nEs indispensable vigilar los esquemas de vacunación en pacientes que viven con hipertensión, ya que la aplicación de estas vacunas disminuye la incidencia de eventos cardiovasculares, hospitalizaciones y complicaciones en esta población de riesgo. Debe\nconsultarse el PRONAM de vacunación a lo largo de la vida, y considerar la aplicación de vacuna contra Influenza, COVID y neumococo según corresponda."
+  },
+  {
+   "id": "urgencia",
+   "seccion": "IX",
+   "tema": "Urgencia hipertensiva",
+   "tags": "urgencia hipertensiva 180 110 sublingual amlodipino",
+   "pagina_impresa": 11,
+   "pagina_pdf": 14,
+   "origen": "texto del PDF",
+   "texto": "IX. URGENCIA HIPERTENSIVA Urgencia hipertensiva: PA ≥180/110 mmHg sin evidencia de daño agudo a órganos blanco. Tratamiento: objetivo, reducir PA de manera controlada en 24-48 horas. No administrar antihipertensivos por vía sublingual. Uso de antihipertensivos orales: amlodipino: 5-10 mg (en ausencia de labetalol). No es necesario un descenso rápido de PA. Referir a segundo o tercer nivel de atención."
+  },
+  {
+   "id": "emergencia",
+   "seccion": "IX",
+   "tema": "Emergencia hipertensiva (tratamiento)",
+   "tags": "emergencia hipertensiva daño agudo organos blanco referencia inmediata sublingual",
+   "pagina_impresa": 11,
+   "pagina_pdf": 14,
+   "origen": "texto del PDF",
+   "texto": "Emergencia hipertensiva: PA ≥180/110 mmHg con daño agudo a órganos blanco (cerebro, corazón, riñones, retina) que pone en riesgo la vida del paciente. Tratamiento: objetivo, reducir PA 25 % en 1-2 horas, evitando reducciones rápidas que causen hipoperfusión. No administrar antihipertensivos por vía sublingual. Amerita referencia inmediata a segundo o tercer nivel de atención."
+  },
+  {
+   "id": "jovenes",
+   "seccion": "X",
+   "tema": "Grupos especiales: jóvenes 18-40 años",
+   "tags": "jovenes causas secundarias 40 años",
+   "pagina_impresa": 11,
+   "pagina_pdf": 14,
+   "origen": "texto del PDF",
+   "texto": "Jóvenes 18-40 años Búsqueda intencionada de causas secundarias: (renales, endocrinas, obesidad/metabólicas y abuso de sustancias). Requiere referencia para abordaje completo y multimodal. Tratamiento: dirigido a la causa. De acuerdo al algoritmo. Meta de control en jóvenes: < 130/80 mmHg."
+  },
+  {
+   "id": "embarazo",
+   "seccion": "X",
+   "tema": "Grupos especiales: mujeres embarazadas",
+   "tags": "embarazo embarazada preeclampsia gestacional metildopa",
+   "pagina_impresa": 11,
+   "pagina_pdf": 14,
+   "origen": "texto del PDF",
+   "texto": "Mujeres Embarazadas Definición: PA ≥140/90 mm Hg. Crónica: antes de 20 SDG + persistencia mayor de 6 semanas postparto ± proteinuria. Gestacional: después de 20 SDG y remisión en las primeras 6 semanas postparto. Preeclampsia: hipertensión gestacional ± proteinuria y/o disfunción orgánica (afección neurológica o hematológica) y uteroplacentaria. Tratamiento: todos los estados hipertensivos del embarazo deben ser enviados a segundo y tercer nivel de atención. Tratamiento: Crónica y Gestacional, 1ª línea: betabloqueadores (BB) metoprolol, bisoprolol, no atenolol (en ausencia de labetalol) o calcioantagonistas (nifedipino/felodipino/amlodipino). 2ª línea: alfametildopa. Pre-eclampsia, severidad y estados hipertensivos agudos del embarazo: referencia a segundo y tercer nivel de atención. Meta de control PA en embarazo: <140/80-90 mmHg. No se recomienda uso de IECA ni ARA en embarazo."
+  },
+  {
+   "id": "adultos_mayores",
+   "seccion": "X",
+   "tema": "Grupos especiales: adultos mayores y población frágil",
+   "tags": "adulto mayor fragil rockwood 85 años anciano",
+   "pagina_impresa": "11-12",
+   "pagina_pdf": "14-15",
+   "origen": "texto del PDF",
+   "texto": "Adultos mayores / Población frágil Recomendable emplear escalas de evaluación de fragilidad (escala global Rockwood). https://pronamsalud.csg.gob.mx/escala-fragilidad-rockwood.pdf\nEn < 85 años sin fragilidad seguir algoritmo convencional. Pacientes frágiles (desde 5 o 6 puntos en la escala de fragilidad de Rockwood) o > 85 años: iniciar tratamiento con PA > 140/90 mmHg.\nTratamiento: 1ª línea, calcioantagonistas dihidropiridínicos o IECA o ARA. Considerar monoterapia en > 85 años y frágiles o con hipotensión ortostática. 2ª línea, diurético a dosis bajas. Evitar betabloqueadores y alfa bloqueadores. Meta de control en adultos mayores: PAS:130-139 y PAD no menor de 80 mmHg. Con dependencia severa y frágiles: PAS 140 PAD 80 mmHg."
+  },
+  {
+   "id": "diabetes_obesidad",
+   "seccion": "X",
+   "tema": "Grupos especiales: sobrepeso, obesidad, diabetes y síndrome metabólico",
+   "tags": "diabetes obesidad sobrepeso sindrome metabolico hba1c",
+   "pagina_impresa": 12,
+   "pagina_pdf": 15,
+   "origen": "texto del PDF",
+   "texto": "Sobrepeso, obesidad, diabetes y síndrome metabólico Tratamiento HAS: IECA o ARA + CaA de preferencia, o IECA o ARA + diurético si no llega a la meta. Evitar tiazidas por riesgo de alteraciones metabólicas (hiperglucemia y dislipidemia). Reducción de peso 5 -10 %. Mantener HbA1c (hemoglobina glicosilada) < 7 % C-LDL <70 mg/dL. Meta control: < 130/80 mmHg (consultar PRONAM de diabetes tipo 2 y síndrome metabólico)."
+  },
+  {
+   "id": "cardiopatia_isquemica",
+   "seccion": "X",
+   "tema": "Grupos especiales: cardiopatía isquémica crónica",
+   "tags": "cardiopatia isquemica angina infarto",
+   "pagina_impresa": 12,
+   "pagina_pdf": 15,
+   "origen": "texto del PDF",
+   "texto": "Cardiopatía isquémica crónica Tratamiento HAS: IECA o ARA + BB o CaA de preferencia, y si no llega a meta IECA o ARA + BB/ o CaA NoDHP (calcioantagonistas no dihidropiridínicos). Control estricto de factores de riesgo, C-LDL <55 mg/dL."
+  },
+  {
+   "id": "insuficiencia_cardiaca",
+   "seccion": "X",
+   "tema": "Grupos especiales: insuficiencia cardíaca crónica",
+   "tags": "insuficiencia cardiaca arni",
+   "pagina_impresa": 12,
+   "pagina_pdf": 15,
+   "origen": "texto del PDF",
+   "texto": "Insuficiencia cardíaca crónica Tratamiento HAS: IECA/ ARNI / CaA. El tratamiento de la HAS en este grupo de pacientes debe seguir los mismos lineamientos y metas de control que la población general."
+  },
+  {
+   "id": "fibrilacion_auricular",
+   "seccion": "X",
+   "tema": "Grupos especiales: fibrilación auricular",
+   "tags": "fibrilacion auricular anticoagulantes",
+   "pagina_impresa": 12,
+   "pagina_pdf": 15,
+   "origen": "texto del PDF",
+   "texto": "Fibrilación auricular Tratamiento HAS: IECA o ARA + BB o CaA NoDHP. Control estricto de factores de riesgo, control del ritmo y uso de anticoagulantes de acuerdo a riesgo de tromboembolismo y sangrado."
+  },
+  {
+   "id": "evc",
+   "seccion": "X",
+   "tema": "Grupos especiales: evento vascular cerebral",
+   "tags": "evento vascular cerebral evc ictus infarto cerebral",
+   "pagina_impresa": 12,
+   "pagina_pdf": 15,
+   "origen": "texto del PDF",
+   "texto": "Evento vascular cerebral Tratamiento HAS: IECA o ARA + CaA de preferencia, o IECA o ARA + diurético si no llega a la meta. Control estricto de factores de riesgo, C-LDL <55 mg/dL."
+  },
+  {
+   "id": "erc",
+   "seccion": "X",
+   "tema": "Grupos especiales: enfermedad renal crónica",
+   "tags": "enfermedad renal cronica erc creatinina",
+   "pagina_impresa": 12,
+   "pagina_pdf": 15,
+   "origen": "texto del PDF",
+   "texto": "Enfermedad renal crónica Tratamiento HAS: IECA o ARA + CaA de preferencia, o IECA o ARA + Diurético si no llega a la meta. Importante evaluación y tratamiento especializado en pacientes que requieren sustitución renal para mantener volumen intravascular adecuado. Meta control: < 130/80 mmHg. (Consultar PRONAM de Enfermedad renal crónica)."
+  },
+  {
+   "id": "resistente",
+   "seccion": "XI",
+   "tema": "Criterios de referencia: hipertensión resistente",
+   "tags": "hipertension resistente espironolactona referencia",
+   "pagina_impresa": 13,
+   "pagina_pdf": 16,
+   "origen": "texto del PDF",
+   "texto": "XI. CRITERIOS DE REFERENCIA Hipertensión Resistente La hipertensión resistente se define como la presión arterial que permanece por encima de los objetivos (generalmente ≥ 140/90) a pesar de usar 3 antihipertensivos o más, incluyendo un diurético, a las dosis máximas toleradas o bien, usar 4 antihipertensivos, aun cuando la presión ya esté en metas. Ocurre en < 5 % de pacientes, en cuyo caso puede agregarse espironolactona; es importante descartar pseudorresistencia o bien hipertensión arterial secundaria y derivar a un especialista."
+  },
+  {
+   "id": "secundaria",
+   "seccion": "XI",
+   "tema": "Criterios de referencia: sospecha de HAS secundaria",
+   "tags": "hipertension secundaria feocromocitoma cushing aldosteronismo apnea",
+   "pagina_impresa": 13,
+   "pagina_pdf": 16,
+   "origen": "texto del PDF",
+   "texto": "Sospecha de hipertensión arterial secundaria Edad menor de 40 años, hipertensión arterial resistente (siempre y cuando se corrobore adecuado apego a tratamiento), enfermedades del parénquima renal, enfermedad renovascular, aldosteronismo primario, feocromocitoma, síndrome de Cushing, distiroidismo, coartación aórtica, tumores intracraneales, hiperparatiroidismo, vasculitis (Takayasu, lupus eritematoso sistémico), síndrome de apnea obstructiva del sueño."
+  },
+  {
+   "id": "criterios_emergencia",
+   "seccion": "XI",
+   "tema": "Criterios de referencia: emergencia hipertensiva",
+   "tags": "emergencia hipertensiva deficit neurologico dolor toracico diseccion aortica vision cincinnati",
+   "pagina_impresa": 13,
+   "pagina_pdf": 16,
+   "origen": "texto del PDF",
+   "texto": "Emergencia hipertensiva Déficit neurológico súbito (apoyarse en escala de Cincinnati), dolor torácico que se considere asociado a Síndrome Coronario Agudo (apoyarse en escala Heart Score), angina inestable, infarto de miocardio, insuficiencia cardiaca aguda, edema agudo pulmonar, lesión renal aguda, pérdida súbita de la visión que se considere en relación a retinopatía exudativa o hemorrágica, dolor torácico sugestivo de disección aórtica o aneurisma aórtico, fibrilación auricular de reciente diagnóstico."
+  },
+  {
+   "id": "criterios_embarazo",
+   "seccion": "XI",
+   "tema": "Criterios de referencia: enfermedad hipertensiva del embarazo",
+   "tags": "preeclampsia eclampsia hellp embarazo referencia",
+   "pagina_impresa": 13,
+   "pagina_pdf": 16,
+   "origen": "texto del PDF",
+   "texto": "Enfermedad hipertensiva del embarazo Preeclampsia, eclampsia, síndrome de HELLP, sangrado obstétrico, oliguria, alteración de la coagulación."
+  },
+  {
+   "id": "seguimiento",
+   "seccion": "XII",
+   "tema": "Seguimiento",
+   "tags": "seguimiento visitas 1 mes 3 meses apego",
+   "pagina_impresa": "13-14",
+   "pagina_pdf": "16-17",
+   "origen": "texto + transcripción de figura/tabla",
+   "texto": "XII. SEGUIMIENTO\n\nSeguimiento(a) : | 1 mes | 3 meses\n\nReciente diagnóstico | ✓\n\nHAS en objetivo de control | ✓\n\nHAS fuera de objetivo de control | ✓\n\nEn todas las visitas de seguimiento deberá supervisarse:\n\n1. Apego adecuado al tratamiento establecido.\n2. Insumos adecuados para mantener tratamiento hasta la siguiente visita médica.\n3. Hacer énfasis en tratamiento no farmacológico (dieta, ejercicio, suspensión de\nhábito tabáquico).\n4. Adecuado control de resto de comorbilidades (sobrepeso, diabetes tipo 2 y otras).\n\nLectura de la tabla: reciente diagnóstico, 1 mes. HAS en objetivo de control, 3 meses. HAS fuera de objetivo de control, 1 mes."
+   }
+  ]
+ }
