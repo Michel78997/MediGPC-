@@ -1,131 +1,199 @@
-
 import './style.css'
 
 document.querySelector('#app').innerHTML = `
-  <header class="header">
-    <div class="brand">
-      <div class="logo">M</div>
-      <div>
-        <h1>MediGPC</h1>
-        <p>Asistente clínico de apoyo</p>
-      </div>
-    </div>
-    <span class="offline">Prototipo</span>
-  </header>
+<header>
+  <div class="bar">
+    <div class="logo" aria-hidden="true">M</div>
+    <div><h1>MediGPC</h1><p>Asistente clínico de apoyo</p></div>
+    <span class="pill">Prototipo</span>
+  </div>
+</header>
 
-  <main class="container">
-    <section class="welcome">
-      <h2>Asistencia clínica basada en evidencia</h2>
-      <p>
-        Herramienta de apoyo para profesionales de salud,
-        diseñada para facilitar la consulta de Guías de
-        Práctica Clínica en entornos con conectividad limitada.
-      </p>
-    </section>
+<main>
+  <section class="card intro">
+    <h2>Asistencia clínica basada en evidencia</h2>
+    <p>Herramienta de apoyo para profesionales de salud, diseñada para facilitar la consulta de Guías de Práctica Clínica en entornos con conectividad limitada.</p>
+  </section>
 
-    <section class="panel">
-      <h2>Evaluación del paciente</h2>
-      <p class="subtitle">Módulo inicial: hipertensión arterial en adultos</p>
+  <section class="card">
+    <h2>Evaluación del paciente</h2>
+    <p class="sub">Módulo inicial: hipertensión arterial en adultos</p>
+    <form id="f" novalidate>
+      <label for="edad">Edad</label>
+      <input id="edad" type="number" inputmode="numeric" min="0" max="120" placeholder="Ej. 45">
 
-      <form id="patientForm">
-        <div class="grid">
-          <div>
-            <label for="age">Edad</label>
-            <input id="age" type="number" min="18" max="120" placeholder="Ej. 45" required>
-          </div>
+      <label for="sexo">Sexo</label>
+      <select id="sexo">
+        <option value="">Seleccionar</option>
+        <option>Femenino</option>
+        <option>Masculino</option>
+      </select>
 
-          <div>
-            <label for="sex">Sexo</label>
-            <select id="sex" required>
-              <option value="">Seleccionar</option>
-              <option value="Femenino">Femenino</option>
-              <option value="Masculino">Masculino</option>
-              <option value="Otro / no especificado">Otro / no especificado</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="systolic">Presión sistólica (mmHg)</label>
-            <input id="systolic" type="number" min="1" placeholder="Ej. 140" required>
-          </div>
-
-          <div>
-            <label for="diastolic">Presión diastólica (mmHg)</label>
-            <input id="diastolic" type="number" min="1" placeholder="Ej. 90" required>
-          </div>
+      <div class="row">
+        <div>
+          <label for="sis">Presión sistólica (mmHg)</label>
+          <input id="sis" type="number" inputmode="numeric" min="40" max="300" placeholder="Ej. 140">
         </div>
-
-        <label for="symptoms">Síntomas actuales</label>
-        <textarea id="symptoms" placeholder="Describe los síntomas del paciente..."></textarea>
-
-        <label for="history">Antecedentes personales y familiares</label>
-        <textarea id="history" placeholder="Antecedentes relevantes..."></textarea>
-
-        <label for="labs">Estudios de laboratorio y otros datos</label>
-        <textarea id="labs" placeholder="Resultados disponibles..."></textarea>
-
-        <button type="submit">Evaluar información clínica</button>
-        <button type="reset" class="secondary">Limpiar formulario</button>
-      </form>
-    </section>
-
-    <section class="panel results">
-      <h2>Resultados</h2>
-      <div id="result">
-        <p class="empty">Los datos del paciente aparecerán aquí.</p>
+        <div>
+          <label for="dia">Presión diastólica (mmHg)</label>
+          <input id="dia" type="number" inputmode="numeric" min="20" max="200" placeholder="Ej. 90">
+        </div>
       </div>
-    </section>
 
-    <p class="disclaimer">
-      MediGPC es un prototipo de apoyo a la decisión clínica.
-      No sustituye la valoración ni el juicio del profesional de salud.
-      Actualmente no realiza diagnósticos ni consulta guías automáticamente.
-    </p>
-  </main>
+      <label for="sint">Síntomas actuales</label>
+      <textarea id="sint" placeholder="Describe los síntomas del paciente..."></textarea>
 
-  <footer>MediGPC · Prototipo COMIA 2027</footer>
+      <label for="ant">Antecedentes personales y familiares</label>
+      <textarea id="ant" placeholder="Antecedentes relevantes..."></textarea>
+
+      <label for="lab">Estudios de laboratorio y otros datos</label>
+      <textarea id="lab" placeholder="Resultados disponibles..."></textarea>
+
+      <button class="go" type="submit">Evaluar información clínica</button>
+      <button class="clear" type="button" id="limpiar">Limpiar formulario</button>
+    </form>
+  </section>
+
+  <section class="card result" aria-live="polite">
+    <h2>Resultados</h2>
+    <div id="out"><p class="empty">Captura los datos del paciente y presiona “Evaluar información clínica”.</p></div>
+  </section>
+
+  <p class="disclaimer">MediGPC es un prototipo de apoyo a la decisión clínica. No sustituye la valoración ni el juicio del profesional de salud. Esta versión recupera fragmentos del PRONAM con reglas básicas y todavía no usa un modelo de IA. Usa solo datos de pacientes simulados.</p>
+</main>
+
+<footer>MediGPC · Prototipo COMIA 2027</footer>
 `
 
-const form = document.querySelector('#patientForm')
-const result = document.querySelector('#result')
+import pronam from './data/pronam.json'
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, character => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#039;'
-  })[character])
+const FR = pronam.fragmentos
+const $ = id => document.getElementById(id)
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+const pag = f => 'PRONAM p. ' + f.pagina_impresa + ' (PDF ' + f.pagina_pdf + ')'
+
+// Alarmas basadas en los criterios de emergencia hipertensiva del PRONAM (p. 13)
+const ALARMAS = [
+  ['deficit neurologico|debilidad|paralisis|dificultad para hablar|habla arrastrada|desviacion de la comisura|adormecimiento', 'Déficit neurológico súbito'],
+  ['dolor toracico|dolor de pecho|opresion en el pecho|dolor precordial|angina|infarto', 'Dolor torácico o posible síndrome coronario agudo'],
+  ['diseccion|dolor desgarrante', 'Dolor sugestivo de disección aórtica'],
+  ['falta de aire|disnea|dificultad para respirar|edema agudo', 'Disnea o posible edema agudo pulmonar / insuficiencia cardíaca aguda'],
+  ['perdida subita de la vision|perdida de vision|vision borrosa|alteracion visual', 'Alteración o pérdida de la visión'],
+  ['oliguria|no orina|orina muy poco', 'Posible lesión renal aguda (oliguria)'],
+  ['convulsion|confusion|desorientacion|perdida de conciencia|sincope|desmayo', 'Alteración de la conciencia o convulsiones (no listado en el PRONAM)']
+]
+
+// Buscador por palabras clave (TF-IDF simple, sin acentos)
+const STOP = new Set('de la el en y a los las un una por con para que del se al es o su sus lo como mas sin no si'.split(' '))
+const tok = s => norm(s).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !STOP.has(w))
+const DF = {}
+const IDX = FR.map(f => {
+  const c = {}
+  tok(f.tema + ' ' + f.tags + ' ' + f.texto).forEach(w => { c[w] = (c[w] || 0) + 1 })
+  Object.keys(c).forEach(w => { DF[w] = (DF[w] || 0) + 1 })
+  return { f, c, tg: new Set(tok(f.tema + ' ' + f.tags)) }
+})
+function buscar(q, n) {
+  const qs = [...new Set(tok(q))]
+  return IDX.map(i => ({
+    f: i.f,
+    s: qs.reduce((a, w) => a + ((i.c[w] ? 1 + Math.log(i.c[w]) : 0) + (i.tg.has(w) ? 2 : 0)) * Math.log(1 + FR.length / (DF[w] || FR.length)), 0)
+  })).filter(x => x.s > 0).sort((a, b) => b.s - a.s).slice(0, n).map(x => x.f)
 }
 
-form.addEventListener('submit', event => {
-  event.preventDefault()
+// Clasificación según la Tabla 1 del PRONAM (p. 3)
+function clasificar(s, d, comorb) {
+  const cs = comorb ? 130 : 140, cd = comorb ? 80 : 90
+  if (s >= cs || d >= cd) {
+    let n = comorb ? 'HAS con DT2, DLP, ERC o DOB (≥130 o ≥80)' : 'HAS (≥140 o ≥90)'
+    if (s >= 140 && d < 90) n += ', patrón sistólico puro'
+    else if (d >= 90 && s < 140) n += ', patrón diastólico puro'
+    return { n, dx: true }
+  }
+  if (s >= 120 || d >= 80) return { n: 'Limítrofe (120-139 / 80-89)', dx: false }
+  return { n: 'Normal (≤120 / ≤79)', dx: false }
+}
 
-  const fields = [
-    ['Edad', document.querySelector('#age').value + ' años'],
-    ['Sexo', document.querySelector('#sex').value],
-    ['Presión arterial', document.querySelector('#systolic').value + '/' + document.querySelector('#diastolic').value + ' mmHg'],
-    ['Síntomas', document.querySelector('#symptoms').value || 'No especificados'],
-    ['Antecedentes', document.querySelector('#history').value || 'No especificados'],
-    ['Estudios', document.querySelector('#labs').value || 'No especificados']
-  ]
+const box = (cls, h) => '<div class="box ' + cls + '">' + h + '</div>'
 
-  result.innerHTML = `
-    <h3>Información registrada</h3>
-    ${fields.map(([label, value]) => `
-      <div class="result-item">
-        <strong>${escapeHTML(label)}:</strong>
-        <p>${escapeHTML(value)}</p>
-      </div>
-    `).join('')}
-    <p class="notice">
-      Esta versión únicamente organiza la información ingresada.
-      El análisis clínico y la consulta de GPC se integrarán posteriormente.
-    </p>
-  `
-})
+function evaluar() {
+  const edad = parseInt($('edad').value, 10), sexo = $('sexo').value
+  const s = parseInt($('sis').value, 10), d = parseInt($('dia').value, 10)
+  const sint = $('sint').value.trim(), ant = $('ant').value.trim(), lab = $('lab').value.trim()
+  const out = $('out')
+  if (isNaN(s) || isNaN(d)) { out.innerHTML = box('warn', '<strong>Faltan datos para evaluar.</strong> Captura la presión sistólica y la diastólica.'); return }
+  if (s <= d) { out.innerHTML = box('warn', '<strong>Revisa los valores.</strong> La sistólica debería ser mayor que la diastólica.'); return }
 
-form.addEventListener('reset', () => {
-  result.innerHTML = '<p class="empty">Los datos del paciente aparecerán aquí.</p>'
+  const T = norm([sint, ant, lab].join(' '))
+  const dm = /diabet|\bdt2\b/.test(T), dlp = /dislipidemia|hipercolesterol|colesterol alto|trigliceridos altos/.test(T)
+  const erc = /enfermedad renal|\berc\b|insuficiencia renal|nefropatia/.test(T)
+  const dob = /dano a organo|hipertrofia ventricular|retinopatia|albuminuria/.test(T)
+  const comorb = dm || dlp || erc || dob
+  const c = clasificar(s, d, comorb)
+  const sev = s >= 180 || d >= 110
+  const tS = norm(sint)
+  const alarmas = ALARMAS.filter(a => new RegExp(a[0]).test(tS)).map(a => a[1])
+  const H = []
+
+  if (!isNaN(edad) && edad < 18) H.push(box('warn', 'Este módulo es para adultos y la edad capturada es menor de 18 años.'))
+  if (sev && alarmas.length) H.push(box('red', '<p class="big">Posible emergencia hipertensiva</p><p>Presión ≥180/110 con síntomas de alarma. El PRONAM indica referencia inmediata a segundo o tercer nivel (p. 11) y no administrar antihipertensivos por vía sublingual.</p>'))
+  else if (sev) H.push(box('red', '<p class="big">Presión en rango de urgencia o emergencia</p><p>El PRONAM define ≥180/110 mmHg (p. 11). Si no hay daño agudo a órganos blanco corresponde a urgencia; si lo hay, a emergencia. Descartarlo es el paso clave. Este prototipo interpreta el criterio como sistólica ≥180 o diastólica ≥110.</p>'))
+  else if (alarmas.length) H.push(box('warn', '<p class="big">Se mencionan síntomas de alarma</p><p>Aunque la presión no llegue a 180/110, requieren valoración clínica.</p>'))
+
+  H.push('<h3>Clasificación según el PRONAM</h3>')
+  H.push(box('plain', '<p class="big">' + s + '/' + d + ' mmHg</p><p style="margin:4px 0 0">' + esc(c.n) + '</p>'))
+  const nota = ['Fuente: Tabla 1 (PRONAM p. 3). ' + (comorb ? 'Se aplicó el corte ≥130/80 porque se detectó ' + [dm && 'diabetes', dlp && 'dislipidemia', erc && 'enfermedad renal crónica', dob && 'daño a órgano blanco'].filter(Boolean).join(', ') + ' en el texto (detección por palabras clave; confirma).' : 'Se aplicó el corte ≥140/90. Con diabetes, dislipidemia, ERC o daño a órgano blanco el corte es ≥130/80.')]
+  if (s === 120) nota.push('La tabla lista 120 tanto en “Normal” como en “Limítrofe”.')
+  if (c.dx) nota.push('El PRONAM pide confirmar con mediciones fuera de consultorio o con una repetición en visita posterior (p. 3). Objetivo de PA <130/80 deseable (p. 10).')
+  H.push('<p class="small">' + nota.join(' ') + '</p>')
+
+  if (sexo === 'Femenino' && (isNaN(edad) || edad <= 49)) H.push(box('warn', 'El algoritmo de tratamiento no aplica en mujeres en edad fértil o embarazadas (PRONAM p. 8). El PRONAM no define el rango de edad; el prototipo usa ≤49 años como referencia.'))
+
+  H.push('<h3>Señales de alarma detectadas</h3>')
+  H.push(alarmas.length ? '<ul>' + alarmas.map(a => '<li>' + esc(a) + '</li>').join('') + '</ul>' : '<p class="empty">No se encontraron términos de alarma en los síntomas.</p>')
+  H.push('<p class="small">Detección por palabras clave; no interpreta negaciones como “sin dolor de pecho”.</p>')
+
+  const faltan = [!isNaN(edad) ? '' : 'Edad', sexo ? '' : 'Sexo', sint ? '' : 'Síntomas actuales', ant ? '' : 'Antecedentes personales y familiares', lab ? '' : 'Estudios de laboratorio y otros datos'].filter(Boolean)
+  H.push('<h3>Datos faltantes</h3>')
+  H.push(faltan.length ? '<ul>' + faltan.map(x => '<li>' + x + '</li>').join('') + '</ul>' : box('ok', 'Se capturaron todos los campos.'))
+
+  // Recuperación de fragmentos del PRONAM
+  const ids = [], why = {}
+  const add = (id, r) => { if (!ids.includes(id)) { ids.push(id); why[id] = r } }
+  if (c.dx || c.n.startsWith('Limítrofe')) { add('diagnostico', 'Definición de HAS'); add('tabla1', 'Puntos de corte') }
+  if (sev) { add('urgencia', 'PA ≥180/110'); add('emergencia', 'PA ≥180/110'); if (alarmas.length) add('criterios_emergencia', 'Síntomas de alarma') }
+  if (c.dx) { add('algoritmo', 'Manejo de HAS confirmada'); add('terapia_objetivo', 'Objetivo de PA') }
+  if (!isNaN(edad) && edad >= 18 && edad <= 40) { add('jovenes', 'Edad 18-40 años'); add('secundaria', 'Sospecha de HAS secundaria') }
+  if ((!isNaN(edad) && edad >= 85) || /fragil|rockwood/.test(T)) add('adultos_mayores', 'Adulto mayor o paciente frágil')
+  if (/embaraz|gestacion|preeclampsia/.test(T)) add('embarazo', 'Embarazo mencionado')
+  if (dm || /obesidad|sobrepeso|sindrome metabolico/.test(T)) add('diabetes_obesidad', 'Diabetes, obesidad o síndrome metabólico')
+  if (erc) add('erc', 'Enfermedad renal crónica')
+  if (/cardiopatia isquemica|angina cronica|infarto previo/.test(T)) add('cardiopatia_isquemica', 'Cardiopatía isquémica')
+  if (/insuficiencia cardiaca/.test(T)) add('insuficiencia_cardiaca', 'Insuficiencia cardíaca')
+  if (/fibrilacion auricular/.test(T)) add('fibrilacion_auricular', 'Fibrilación auricular')
+  if (/\bevc\b|ictus|evento vascular|infarto cerebral/.test(T)) add('evc', 'Evento vascular cerebral')
+  if (!lab) add('laboratorio', 'No se capturaron estudios')
+  buscar([sint, ant, lab].join(' '), 6).filter(f => !ids.includes(f.id)).slice(0, 2).forEach(f => add(f.id, 'Coincidencia con el texto capturado'))
+
+  H.push('<h3>Fragmentos del PRONAM</h3>')
+  H.push('<p class="small">Texto extraído del documento, sin resumir. Toca cada uno para leerlo.</p>')
+  ids.map(id => FR.find(f => f.id === id)).filter(Boolean).forEach(f => {
+    H.push('<details class="frag"><summary><strong>' + esc(f.tema) + '</strong><span>' + pag(f) + '</span></summary><p class="small">Motivo: ' + esc(why[f.id]) + (f.origen !== 'texto del PDF' ? '. Incluye una transcripción de figura o tabla.' : '') + '</p><div class="txt">' + esc(f.texto) + '</div></details>')
+  })
+
+  H.push('<h3>Datos capturados</h3><ul>')
+  if (!isNaN(edad)) H.push('<li>Edad: ' + edad + ' años</li>')
+  if (sexo) H.push('<li>Sexo: ' + esc(sexo) + '</li>')
+  if (sint) H.push('<li>Síntomas: ' + esc(sint) + '</li>')
+  if (ant) H.push('<li>Antecedentes: ' + esc(ant) + '</li>')
+  if (lab) H.push('<li>Laboratorio y otros: ' + esc(lab) + '</li>')
+  H.push('</ul>')
+  out.innerHTML = H.join('')
+}
+
+$('f').addEventListener('submit', e => { e.preventDefault(); evaluar() })
+$('limpiar').addEventListener('click', () => {
+  $('f').reset()
+  $('out').innerHTML = '<p class="empty">Captura los datos del paciente y presiona “Evaluar información clínica”.</p>'
 })
