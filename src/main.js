@@ -197,3 +197,8 @@ $('limpiar').addEventListener('click', () => {
   $('f').reset()
   $('out').innerHTML = '<p class="empty">Captura los datos del paciente y presiona “Evaluar información clínica”.</p>'
 })
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {})
+  })
+}
