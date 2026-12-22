@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "devDependencies": {
+  "@mlc-ai/web-llm": "^0.2.78",
     "vite": "^5.4.21"
   }
 }
