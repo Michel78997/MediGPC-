@@ -35,40 +35,55 @@ export async function cargarMotor(clave, onProgreso) {
 }
 
 const SISTEMA = [
-  'Eres un asistente de apoyo para personal de salud en México.',
-  'Responde SOLO con la información de los FRAGMENTOS del PRONAM que se te dan. No uses conocimiento propio.',
-  'No inventes cifras, dosis, diagnósticos ni páginas. No des órdenes de tratamiento: describe lo que dice el protocolo.',
-  'Escribe de 3 a 5 viñetas cortas en español. Cada viñeta empieza con "- " y termina con el id del fragmento que la respalda entre corchetes, por ejemplo [urgencia].',
-  'Si los fragmentos no bastan, escribe solamente: No hay información suficiente en los fragmentos.'
+  'Eres un asistente para personal de salud en México.',
+  'Usa SOLO los fragmentos del PRONAM que se te dan. No inventes datos, cifras ni dosis, y no uses conocimiento propio.',
+  'Responde en español con 3 o 4 viñetas cortas, una por línea.',
+  'Cada viñeta empieza con "- " y termina con el id del fragmento entre corchetes.',
+  'Si los fragmentos no bastan, responde solamente: No hay información suficiente.'
 ].join(' ')
 
 export async function resumir({ caso, frags }) {
-  const fr = frags.map(f => '[' + f.id + '] ' + f.tema + ' (p. ' + f.pagina_impresa + ')\n' + f.texto.slice(0, 1600)).join('\n\n')
+  const fr = frags.map(f => '[' + f.id + '] ' + f.tema + ' (p. ' + f.pagina_impresa + ')\n' + f.texto.slice(0, 1300)).join('\n\n')
   const messages = [
     { role: 'system', content: SISTEMA },
-    { role: 'user', content: 'CASO (calculado por el sistema):\n' + caso + '\n\nFRAGMENTOS DEL PRONAM:\n' + fr + '\n\nTAREA: resume lo que el PRONAM dice que es relevante para este caso.' }
+    { role: 'user', content: 'CASO (calculado por el sistema):\n' + caso + '\n\nFRAGMENTOS DEL PRONAM:\n' + fr + '\n\nTAREA: escribe viñetas con lo que el PRONAM dice que es relevante para este caso.\nFORMATO de cada línea: - frase corta basada en el fragmento. [id]\nLos ids válidos son: ' + frags.map(f => f.id).join(', ') + '.' }
   ]
   const r = await motor.chat.completions.create({ messages, temperature: 0.1, max_tokens: 380 })
   return (r.choices[0].message.content || '').trim()
 }
 
-// Verificación: se descarta toda viñeta sin cita válida o con cifras que no estén en el fragmento citado.
+// Verificación: se descarta toda frase sin cita válida o con cifras que no estén en el fragmento citado.
 const nums = t => (t.match(/\d+(?:[.,]\d+)?/g) || []).map(n => n.replace(',', '.'))
+const marca = /^\s*([-•*–]|\d+[.)])\s+/
 
 export function validar(crudo, frags) {
   const porId = Object.fromEntries(frags.map(f => [f.id, f]))
-  const marca = /^([-•*]|\d+[.)])\s+/
-  const lineas = crudo.split('\n').map(l => l.trim()).filter(l => marca.test(l))
+  const conocido = id => !!porId[id]
+  const insuficiente = /no hay informaci[oó]n suficiente/i.test(crudo)
+  let lineas = crudo.split('\n').filter(l => marca.test(l))
+  // Si el modelo no usó viñetas, se revisa frase por frase.
+  if (!lineas.length) lineas = crudo.split(/\n+|(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡\[])/).map(l => l.trim()).filter(l => l.length > 8)
   const items = []
   let descartadas = 0
   for (const l of lineas) {
-    const citas = [...l.matchAll(/\[([^\]]+)\]/g)].flatMap(m => m[1].split(/[,;\s]+/)).filter(Boolean)
-    const texto = l.replace(marca, '').replace(/\s*\[[^\]]+\]/g, '').trim()
-    const fuente = citas.map(id => (porId[id] ? porId[id].texto : '')).join(' ').replace(/(\d),(\d)/g, '$1.$2')
-    const citasOk = citas.length > 0 && citas.every(id => porId[id])
+    if (/no hay informaci[oó]n suficiente/i.test(l)) continue
+    const citas = []
+    let malas = 0
+    for (const m of l.matchAll(/\[([^\]]+)\]/g)) {
+      for (const t of m[1].split(/[,;\s]+/).map(x => x.replace(/^id[:=]/i, '')).filter(Boolean)) conocido(t) ? citas.push(t) : malas++
+    }
+    for (const m of l.matchAll(/\(([^)]+)\)/g)) {
+      const toks = m[1].split(/[,;\s]+/).map(x => x.replace(/^id[:=]/i, '')).filter(Boolean)
+      if (toks.length && toks.every(conocido)) citas.push(...toks)
+    }
+    const quitaIds = (m, x) => { const t = x.split(/[,;\s]+/).map(y => y.replace(/^id[:=]/i, '')).filter(Boolean); return t.length && t.every(conocido) ? '' : m }
+    const texto = l.replace(marca, '').replace(/\s*\[[^\]]+\]/g, '').replace(/\s*\(([^)]+)\)/g, quitaIds).replace(/\s+([.,;])/g, '$1').trim()
+    const fuente = [...new Set(citas)].map(id => porId[id].texto).join(' ').replace(/(\d),(\d)/g, '$1.$2')
     const numerosOk = nums(texto).every(n => new RegExp('(?<!\\d)' + n.replace('.', '\\.') + '(?!\\d)').test(fuente))
-    if (citasOk && numerosOk && texto.length > 8) items.push({ texto, citas: [...new Set(citas)] })
+    // Las dosis (número + unidad) deben aparecer tal cual en el fragmento citado.
+    const dosisOk = [...texto.matchAll(/(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg|ml|ui|g)\b/gi)].every(m => new RegExp('(?<!\\d)' + m[1].replace(',', '.').replace('.', '\\.') + '\\s*' + m[2] + '\\b', 'i').test(fuente))
+    if (citas.length && !malas && numerosOk && dosisOk && texto.length > 8) items.push({ texto, citas: [...new Set(citas)] })
     else descartadas++
   }
-  return { items, descartadas }
+  return { items, descartadas, insuficiente }
 }
