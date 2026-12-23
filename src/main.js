@@ -225,9 +225,10 @@ async function ejecutarIA() {
     if (v.items.length) {
       h += '<ul>' + v.items.map(i => '<li>' + esc(i.texto) + ' <span class="small">(' + i.citas.map(id => { const f = FR.find(x => x.id === id); return 'PRONAM p. ' + f.pagina_impresa }).join('; ') + ')</span></li>').join('') + '</ul>'
     } else {
-      h += '<p class="empty">El modelo no produjo una respuesta que se pueda verificar con los fragmentos. Usa los fragmentos del PRONAM de abajo.</p>'
+      h += '<p class="empty">' + (v.insuficiente ? 'El modelo indicó que los fragmentos no bastan para resumir este caso. ' : 'El modelo no produjo una respuesta que se pueda verificar con los fragmentos. ') + 'Usa los fragmentos del PRONAM de abajo.</p>'
     }
     if (v.descartadas) h += '<p class="small">Se descartaron ' + v.descartadas + ' frases que no pudieron verificarse (sin cita válida o con cifras que no aparecen en el fragmento).</p>'
+    h += '<details class="frag"><summary><strong>Ver respuesta original del modelo</strong></summary><div class="txt">' + esc(crudo || '(vacía)') + '</div></details>'
     sal.innerHTML = h
   } catch (e) {
     est.textContent = 'No se pudo usar la IA local: ' + (e && e.message ? e.message : e) + '. La app sigue funcionando con reglas y fragmentos.'
