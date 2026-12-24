@@ -53,11 +53,21 @@ export async function resumir({ caso, frags }) {
   return (r.choices[0].message.content || '').trim()
 }
 
+// Apoyo léxico: las palabras de contenido de la frase deben aparecer en el fragmento citado.
+const NO_CONTENIDO = new Set('para pero como esta este esos esas entre sobre desde hasta cada todo toda todos todas muy mas menos debe deben puede pueden segun donde cuando'.split(' '))
+const raices = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/[^a-z]+/).filter(w => w.length > 3 && !NO_CONTENIDO.has(w)).map(w => w.slice(0, 5))
+function apoyoLexico(texto, fuente, umbral = 0.6) {
+  const mias = [...new Set(raices(texto))]
+  if (mias.length < 3) return false
+  const suyas = new Set(raices(fuente))
+  return mias.filter(w => suyas.has(w)).length / mias.length >= umbral
+}
+
 // Verificación: se descarta toda frase sin cita válida o con cifras que no estén en el fragmento citado.
 const nums = t => (t.match(/\d+(?:[.,]\d+)?/g) || []).map(n => n.replace(',', '.'))
 const marca = /^\s*([-•*–]|\d+[.)])\s+/
 
-export function validar(crudo, frags) {
+export function validar(crudo, frags, { umbral = 0.6 } = {}) {
   const porId = Object.fromEntries(frags.map(f => [f.id, f]))
   const conocido = id => !!porId[id]
   const insuficiente = /no hay informaci[oó]n suficiente/i.test(crudo)
@@ -65,9 +75,12 @@ export function validar(crudo, frags) {
   // Si el modelo no usó viñetas, se revisa frase por frase.
   if (!lineas.length) lineas = crudo.split(/\n+|(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡\[])/).map(l => l.trim()).filter(l => l.length > 8)
   const items = []
+  const notas = []
   let descartadas = 0
   for (const l of lineas) {
     if (/no hay informaci[oó]n suficiente/i.test(l)) continue
+    const sinMarca = l.replace(marca, '').trim()
+    if (/^los fragmentos no cubren/i.test(sinMarca)) { notas.push(sinMarca.replace(/\s*\[[^\]]+\]/g, '')); continue }
     const citas = []
     let malas = 0
     for (const m of l.matchAll(/\[([^\]]+)\]/g)) {
@@ -83,8 +96,30 @@ export function validar(crudo, frags) {
     const numerosOk = nums(texto).every(n => new RegExp('(?<!\\d)' + n.replace('.', '\\.') + '(?!\\d)').test(fuente))
     // Las dosis (número + unidad) deben aparecer tal cual en el fragmento citado.
     const dosisOk = [...texto.matchAll(/(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg|ml|ui|g)\b/gi)].every(m => new RegExp('(?<!\\d)' + m[1].replace(',', '.').replace('.', '\\.') + '\\s*' + m[2] + '\\b', 'i').test(fuente))
-    if (citas.length && !malas && numerosOk && dosisOk && texto.length > 8) items.push({ texto, citas: [...new Set(citas)] })
+    if (citas.length && !malas && numerosOk && dosisOk && apoyoLexico(texto, fuente, umbral)) items.push({ texto, citas: [...new Set(citas)] })
     else descartadas++
   }
-  return { items, descartadas, insuficiente }
+  return { items, descartadas, insuficiente, notas }
+}
+
+// IA en la nube: el servidor intermedio (/api/resumir) guarda la clave y llama a Claude.
+export async function resumirNube({ caso, frags, codigo }) {
+  let r
+  try {
+    r = await fetch('/api/resumir', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-codigo': codigo || '' },
+      body: JSON.stringify({ caso, frags: frags.map(f => ({ id: f.id, tema: f.tema, pagina: f.pagina_impresa, texto: f.texto.slice(0, 3000) })) })
+    })
+  } catch (e) {
+    throw new Error('no hay conexión con el servidor')
+  }
+  if (r.status === 401) throw new Error('el código de acceso es incorrecto')
+  if (!r.ok) {
+    let d = {}
+    try { d = await r.json() } catch (e) {}
+    throw new Error(d.error || 'el servidor respondió con el estado ' + r.status)
+  }
+  const d = await r.json()
+  return d.texto || ''
 }
