@@ -67,7 +67,7 @@ document.querySelector('#app').innerHTML = `
 
 import pronam from './data/pronam.json'
 import { extraer } from './extracto.js'
-import { MODELOS, iaDisponible, cargarMotor, resumir, validar } from './ia.js'
+import { MODELOS, iaDisponible, cargarMotor, resumir, resumirNube, validar } from './ia.js'
 
 const FR = pronam.fragmentos
 const $ = id => document.getElementById(id)
@@ -179,7 +179,7 @@ function evaluar() {
   if (!lab) add('laboratorio', 'No se capturaron estudios')
   buscar([sint, ant, lab].join(' '), 6).filter(f => !ids.includes(f.id)).slice(0, 2).forEach(f => add(f.id, 'Coincidencia con el texto capturado'))
 
-  const paraIA = ids.filter(id => !['tabla4', 'tabla5', 'tabla6', 'vacunacion'].includes(id)).slice(0, 3).map(id => FR.find(f => f.id === id)).filter(Boolean)
+  const paraIA = ids.filter(id => !['tabla4', 'tabla5', 'tabla6', 'vacunacion'].includes(id)).slice(0, 4).map(id => FR.find(f => f.id === id)).filter(Boolean)
   ULTIMO = paraIA.length ? {
     frags: paraIA,
     caso: ['Edad: ' + (isNaN(edad) ? 'no capturada' : edad + ' años'), 'Sexo: ' + (sexo || 'no capturado'), 'Presión arterial: ' + s + '/' + d + ' mmHg', 'Clasificación del sistema: ' + c.n, 'Rango de urgencia o emergencia (>=180/110): ' + (sev ? 'sí' : 'no'), 'Señales de alarma detectadas: ' + (alarmas.length ? alarmas.join('; ') : 'ninguna'), 'Comorbilidades detectadas: ' + ([dm && 'diabetes', dlp && 'dislipidemia', erc && 'enfermedad renal crónica', dob && 'daño a órgano blanco'].filter(Boolean).join(', ') || 'ninguna'), 'Síntomas: ' + (sint || 'no capturados')].join('\n')
@@ -195,9 +195,11 @@ function evaluar() {
     }
   }
   if (ULTIMO) {
-    H.push('<h3>Resumen con IA local (experimental)</h3>')
-    H.push('<p class="small">Un modelo que corre en este dispositivo redacta un resumen usando solo los fragmentos del PRONAM de abajo. Cada frase debe citar un fragmento y el sistema descarta lo que no pueda verificar. La primera vez descarga el modelo: usa wifi y ábrela desde el ícono de la pantalla de inicio.</p>')
-    H.push('<label for="modeloIA">Modelo</label><select id="modeloIA">' + MODELOS.map(m => '<option value="' + m.clave + '"' + (m.clave === 'equilibrado' ? ' selected' : '') + '>' + m.etiqueta + '</option>').join('') + '</select>')
+    H.push('<h3>Resumen con IA</h3>')
+    H.push('<p class="small">Con internet, un modelo de Claude redacta un resumen usando solo los fragmentos del PRONAM de abajo. Cada frase debe citar un fragmento y el sistema descarta lo que no pueda verificar. <strong>En modo nube el caso se envía a un servidor: usa solo datos de pacientes simulados.</strong> Sin internet, usa los Puntos clave de arriba o el modo local experimental.</p>')
+    H.push('<label for="motorIA">Motor</label><select id="motorIA"><option value="nube">Nube: Claude (requiere internet)</option><option value="local">Local en el dispositivo (experimental)</option></select>')
+    H.push('<div id="cajaNube"><label for="codigoIA">Código de acceso</label><input id="codigoIA" type="password" autocomplete="off" placeholder="Código de acceso"></div>')
+    H.push('<div id="cajaLocal" hidden><label for="modeloIA">Modelo local</label><select id="modeloIA">' + MODELOS.map(m => '<option value="' + m.clave + '"' + (m.clave === 'equilibrado' ? ' selected' : '') + '>' + m.etiqueta + '</option>').join('') + '</select></div>')
     H.push('<button type="button" class="clear" id="btnIA">Generar resumen con IA</button><p class="small" id="iaEstado"></p><div id="iaOut"></div>')
   }
 
@@ -216,33 +218,51 @@ function evaluar() {
   H.push('</ul>')
   out.innerHTML = H.join('')
   const bIA = $('btnIA')
-  if (bIA) bIA.addEventListener('click', ejecutarIA)
+  if (bIA) {
+    bIA.addEventListener('click', ejecutarIA)
+    const mot = $('motorIA'), cod = $('codigoIA')
+    const ajusta = () => { $('cajaNube').hidden = mot.value !== 'nube'; $('cajaLocal').hidden = mot.value === 'nube' }
+    mot.value = navigator.onLine ? 'nube' : 'local'
+    mot.addEventListener('change', ajusta)
+    try { cod.value = localStorage.getItem('medigpc_codigo') || '' } catch (e) {}
+    cod.addEventListener('input', () => { try { localStorage.setItem('medigpc_codigo', cod.value) } catch (e) {} })
+    ajusta()
+  }
 }
 
 async function ejecutarIA() {
   const est = $('iaEstado'), sal = $('iaOut'), btn = $('btnIA')
   if (!ULTIMO) return
-  if (!iaDisponible()) { est.textContent = 'Este navegador no admite IA local (WebGPU). La app sigue funcionando con reglas y fragmentos del PRONAM.'; return }
+  const nube = $('motorIA').value === 'nube'
   btn.disabled = true
   sal.innerHTML = ''
   try {
-    est.textContent = 'Preparando el modelo. La primera vez descarga varios cientos de MB: usa wifi y no cierres la app.'
-    await cargarMotor($('modeloIA').value, r => { est.textContent = Math.round((r.progress || 0) * 100) + '% · ' + (r.text || 'cargando') })
-    est.textContent = 'Generando resumen...'
-    const crudo = await resumir(ULTIMO)
-    const v = validar(crudo, ULTIMO.frags)
+    let crudo
+    if (nube) {
+      if (!navigator.onLine) throw new Error('no hay conexión a internet')
+      est.textContent = 'Consultando a Claude...'
+      crudo = await resumirNube({ caso: ULTIMO.caso, frags: ULTIMO.frags, codigo: $('codigoIA').value.trim() })
+    } else {
+      if (!iaDisponible()) throw new Error('este navegador no admite IA local (WebGPU)')
+      est.textContent = 'Preparando el modelo local. La primera vez descarga varios cientos de MB: usa wifi y no cierres la app.'
+      await cargarMotor($('modeloIA').value, r => { est.textContent = Math.round((r.progress || 0) * 100) + '% · ' + (r.text || 'cargando') })
+      est.textContent = 'Generando resumen...'
+      crudo = await resumir(ULTIMO)
+    }
+    const v = validar(crudo, ULTIMO.frags, { umbral: nube ? 0.5 : 0.6 })
     est.textContent = ''
-    let h = box('warn', 'Resumen generado por un modelo pequeño que corre en el dispositivo. Puede equivocarse: verifica con los fragmentos y con tu criterio clínico.')
+    let h = box('warn', (nube ? 'Resumen generado por Claude en la nube a partir de los fragmentos del PRONAM. ' : 'Resumen generado por un modelo pequeño que corre en el dispositivo. ') + 'Puede equivocarse: verifica con los fragmentos y con tu criterio clínico.')
     if (v.items.length) {
       h += '<ul>' + v.items.map(i => '<li>' + esc(i.texto) + ' <span class="small">(' + i.citas.map(id => { const f = FR.find(x => x.id === id); return 'PRONAM p. ' + f.pagina_impresa }).join('; ') + ')</span></li>').join('') + '</ul>'
     } else {
-      h += '<p class="empty">' + (v.insuficiente ? 'El modelo indicó que los fragmentos no bastan para resumir este caso. ' : 'El modelo no produjo una respuesta que se pueda verificar con los fragmentos. ') + 'Usa los fragmentos del PRONAM de abajo.</p>'
+      h += '<p class="empty">' + (v.insuficiente ? 'El modelo indicó que los fragmentos no bastan para resumir este caso. ' : 'El modelo no produjo una respuesta que se pueda verificar con los fragmentos. ') + 'Usa los Puntos clave y los fragmentos del PRONAM.</p>'
     }
+    if (v.notas.length) h += '<p class="small"><strong>Limitaciones:</strong> ' + v.notas.map(esc).join(' ') + '</p>'
     if (v.descartadas) h += '<p class="small">Se descartaron ' + v.descartadas + ' frases que no pudieron verificarse (sin cita válida o con cifras que no aparecen en el fragmento).</p>'
     h += '<details class="frag"><summary><strong>Ver respuesta original del modelo</strong></summary><div class="txt">' + esc(crudo || '(vacía)') + '</div></details>'
     sal.innerHTML = h
   } catch (e) {
-    est.textContent = 'No se pudo usar la IA local: ' + (e && e.message ? e.message : e) + '. La app sigue funcionando con reglas y fragmentos.'
+    est.textContent = 'No se pudo generar el resumen: ' + (e && e.message ? e.message : e) + '. La app sigue funcionando con los Puntos clave y los fragmentos del PRONAM.'
   } finally {
     btn.disabled = false
   }
