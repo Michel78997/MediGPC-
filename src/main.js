@@ -66,6 +66,7 @@ document.querySelector('#app').innerHTML = `
 `
 
 import pronam from './data/pronam.json'
+import { extraer } from './extracto.js'
 import { MODELOS, iaDisponible, cargarMotor, resumir, validar } from './ia.js'
 
 const FR = pronam.fragmentos
@@ -183,6 +184,16 @@ function evaluar() {
     frags: paraIA,
     caso: ['Edad: ' + (isNaN(edad) ? 'no capturada' : edad + ' años'), 'Sexo: ' + (sexo || 'no capturado'), 'Presión arterial: ' + s + '/' + d + ' mmHg', 'Clasificación del sistema: ' + c.n, 'Rango de urgencia o emergencia (>=180/110): ' + (sev ? 'sí' : 'no'), 'Señales de alarma detectadas: ' + (alarmas.length ? alarmas.join('; ') : 'ninguna'), 'Comorbilidades detectadas: ' + ([dm && 'diabetes', dlp && 'dislipidemia', erc && 'enfermedad renal crónica', dob && 'daño a órgano blanco'].filter(Boolean).join(', ') || 'ninguna'), 'Síntomas: ' + (sint || 'no capturados')].join('\n')
   } : null
+  const paraExtracto = ids.filter(id => !['tabla4', 'tabla5', 'tabla6', 'vacunacion', 'algoritmo'].includes(id)).map(id => FR.find(f => f.id === id)).filter(Boolean)
+  if (paraExtracto.length) {
+    const consulta = [sint, ant, lab, c.n, alarmas.join(' '), dm ? 'diabetes' : '', erc ? 'enfermedad renal' : '', sev ? 'urgencia emergencia sublingual referencia' : ''].join(' ')
+    const puntos = extraer({ consulta, extra: c.dx ? 'tratamiento objetivo control' : '', frags: paraExtracto, forzar: sev ? [/sublingual/i] : [], max: 5 })
+    if (puntos.length) {
+      H.push('<h3>Puntos clave del PRONAM para este caso</h3>')
+      H.push('<p class="small">Frases textuales del documento, elegidas automáticamente por relevancia. No son un resumen generado: cada una aparece tal cual en el PRONAM. Funciona sin internet y sin IA.</p>')
+      H.push('<ul>' + puntos.map(p => '<li>“' + esc(p.texto) + '” <span class="small">(PRONAM p. ' + p.pagina + (p.figura ? ', incluye figura transcrita' : '') + ')</span></li>').join('') + '</ul>')
+    }
+  }
   if (ULTIMO) {
     H.push('<h3>Resumen con IA local (experimental)</h3>')
     H.push('<p class="small">Un modelo que corre en este dispositivo redacta un resumen usando solo los fragmentos del PRONAM de abajo. Cada frase debe citar un fragmento y el sistema descarta lo que no pueda verificar. La primera vez descarga el modelo: usa wifi y ábrela desde el ícono de la pantalla de inicio.</p>')
