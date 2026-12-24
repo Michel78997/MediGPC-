@@ -44,12 +44,50 @@ const SISTEMA = [
 
 export async function resumir({ caso, frags }) {
   const fr = frags.map(f => '[' + f.id + '] ' + f.tema + ' (p. ' + f.pagina_impresa + ')\n' + f.texto.slice(0, 1300)).join('\n\n')
-  const messages = [
-    { role: 'system', content: SISTEMA },
-    { role: 'user', content: 'CASO (calculado por el sistema):\n' + caso + '\n\nFRAGMENTOS DEL PRONAM:\n' + fr + '\n\nTAREA: escribe viñetas con lo que el PRONAM dice que es relevante para este caso.\nFORMATO de cada línea: - frase corta basada en el fragmento. [id]\nLos ids válidos son: ' + frags.map(f => f.id).join(', ') + '.' }
-  ]
-  const r = await motor.chat.completions.create({ messages, temperature: 0.1, max_tokens: 380 })
-  return (r.choices[0].message.content || '').trim()
+  const base = 'CASO (calculado por el sistema):\n' + caso + '\n\nFRAGMENTOS DEL PRONAM:\n' + fr
+  const ids = frags.map(f => f.id)
+
+  // 1) Modo estructurado: el id del fragmento solo puede ser uno de los válidos.
+  try {
+    const schema = {
+      type: 'object',
+      properties: {
+        puntos: {
+          type: 'array',
+          maxItems: 4,
+          items: {
+            type: 'object',
+            properties: { texto: { type: 'string', maxLength: 240 }, fragmento: { type: 'string', enum: ids } },
+            required: ['texto', 'fragmento']
+          }
+        }
+      },
+      required: ['puntos']
+    }
+    const r = await motor.chat.completions.create({
+      messages: [
+        { role: 'system', content: SISTEMA + ' Responde SOLO con JSON: {"puntos":[{"texto":"frase corta basada en el fragmento","fragmento":"id"}]}. Si no hay información suficiente, devuelve {"puntos":[]}.' },
+        { role: 'user', content: base + '\n\nTAREA: escribe de 3 a 4 puntos con lo que el PRONAM dice que es relevante para este caso. Ids válidos: ' + ids.join(', ') + '.' }
+      ],
+      temperature: 0.1,
+      max_tokens: 450,
+      response_format: { type: 'json_object', schema: JSON.stringify(schema) }
+    })
+    const j = JSON.parse(r.choices[0].message.content)
+    if (!j.puntos || !j.puntos.length) return 'No hay información suficiente.'
+    return j.puntos.map(p => '- ' + String(p.texto).trim() + ' [' + p.fragmento + ']').join('\n')
+  } catch (e) {
+    // 2) Si el modo estructurado falla, se usa texto libre.
+  }
+  const r2 = await motor.chat.completions.create({
+    messages: [
+      { role: 'system', content: SISTEMA },
+      { role: 'user', content: base + '\n\nTAREA: escribe viñetas con lo que el PRONAM dice que es relevante para este caso.\nFORMATO de cada línea: - frase corta basada en el fragmento. [id]\nLos ids válidos son: ' + ids.join(', ') + '.' }
+    ],
+    temperature: 0.1,
+    max_tokens: 380
+  })
+  return (r2.choices[0].message.content || '').trim()
 }
 
 // Verificación: se descarta toda frase sin cita válida o con cifras que no estén en el fragmento citado.
