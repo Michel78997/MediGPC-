@@ -40,5 +40,7 @@ export function extraer({ consulta, extra = '', frags, forzar = [], max = 5 }) {
     if (out.includes(o) || (porFrag[o.f.id] || 0) >= 2) continue
     tomar(o)
   }
+  // Si ninguna frase coincide con el texto capturado, se muestran las primeras frases de los fragmentos elegidos por regla.
+  if (!out.length) frags.slice(0, 3).forEach(f => todas.filter(x => x.f.id === f.id).slice(0, 2).forEach(tomar))
   return out.map(o => ({ texto: o.t, pagina: o.f.pagina_impresa, id: o.f.id, figura: o.f.origen !== 'texto del PDF' }))
 }
