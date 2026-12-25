@@ -179,7 +179,7 @@ function evaluar() {
   if (!lab) add('laboratorio', 'No se capturaron estudios')
   buscar([sint, ant, lab].join(' '), 6).filter(f => !ids.includes(f.id)).slice(0, 2).forEach(f => add(f.id, 'Coincidencia con el texto capturado'))
 
-  const paraIA = ids.filter(id => !['tabla4', 'tabla5', 'tabla6', 'vacunacion'].includes(id)).slice(0, 4).map(id => FR.find(f => f.id === id)).filter(Boolean)
+  const paraIA = ids.filter(id => !['tabla4', 'tabla5', 'tabla6', 'vacunacion'].includes(id)).slice(0, 6).map(id => FR.find(f => f.id === id)).filter(Boolean)
   ULTIMO = paraIA.length ? {
     frags: paraIA,
     caso: ['Edad: ' + (isNaN(edad) ? 'no capturada' : edad + ' años'), 'Sexo: ' + (sexo || 'no capturado'), 'Presión arterial: ' + s + '/' + d + ' mmHg', 'Clasificación del sistema: ' + c.n, 'Rango de urgencia o emergencia (>=180/110): ' + (sev ? 'sí' : 'no'), 'Señales de alarma detectadas: ' + (alarmas.length ? alarmas.join('; ') : 'ninguna'), 'Comorbilidades detectadas: ' + ([dm && 'diabetes', dlp && 'dislipidemia', erc && 'enfermedad renal crónica', dob && 'daño a órgano blanco'].filter(Boolean).join(', ') || 'ninguna'), 'Síntomas: ' + (sint || 'no capturados')].join('\n')
@@ -237,23 +237,27 @@ async function ejecutarIA() {
   btn.disabled = true
   sal.innerHTML = ''
   try {
+    const usados = nube ? ULTIMO.frags : ULTIMO.frags.slice(0, 4)
     let crudo
     if (nube) {
       if (!navigator.onLine) throw new Error('no hay conexión a internet')
       est.textContent = 'Consultando a Claude...'
-      crudo = await resumirNube({ caso: ULTIMO.caso, frags: ULTIMO.frags, codigo: $('codigoIA').value.trim() })
+      crudo = await resumirNube({ caso: ULTIMO.caso, frags: usados, codigo: $('codigoIA').value.trim() })
     } else {
       if (!iaDisponible()) throw new Error('este navegador no admite IA local (WebGPU)')
       est.textContent = 'Preparando el modelo local. La primera vez descarga varios cientos de MB: usa wifi y no cierres la app.'
       await cargarMotor($('modeloIA').value, r => { est.textContent = Math.round((r.progress || 0) * 100) + '% · ' + (r.text || 'cargando') })
       est.textContent = 'Generando resumen...'
-      crudo = await resumir(ULTIMO)
+      crudo = await resumir({ caso: ULTIMO.caso, frags: usados })
     }
-    const v = validar(crudo, ULTIMO.frags, { umbral: nube ? 0.5 : 0.6 })
+    const v = validar(crudo, usados, { umbral: nube ? 0.5 : 0.6, caso: nube ? ULTIMO.caso : '' })
     est.textContent = ''
     let h = box('warn', (nube ? 'Resumen generado por Claude en la nube a partir de los fragmentos del PRONAM. ' : 'Resumen generado por un modelo pequeño que corre en el dispositivo. ') + 'Puede equivocarse: verifica con los fragmentos y con tu criterio clínico.')
     if (v.items.length) {
-      h += '<ul>' + v.items.map(i => '<li>' + esc(i.texto) + ' <span class="small">(' + i.citas.map(id => { const f = FR.find(x => x.id === id); return 'PRONAM p. ' + f.pagina_impresa }).join('; ') + ')</span></li>').join('') + '</ul>'
+      const grupos = []
+      v.items.forEach(i => { let g = grupos.find(x => x.t === i.seccion); if (!g) { g = { t: i.seccion, it: [] }; grupos.push(g) } g.it.push(i) })
+      const fuente = id => id === 'caso' ? 'datos del caso' : 'PRONAM p. ' + FR.find(x => x.id === id).pagina_impresa
+      h += grupos.map(g => (g.t ? '<h4 style="margin:18px 0 4px;color:var(--title);font-size:17px">' + esc(g.t) + '</h4>' : '') + '<ul>' + g.it.map(i => '<li>' + esc(i.texto) + ' <span class="small">(' + i.citas.map(fuente).join('; ') + ')</span></li>').join('') + '</ul>').join('')
     } else {
       h += '<p class="empty">' + (v.insuficiente ? 'El modelo indicó que los fragmentos no bastan para resumir este caso. ' : 'El modelo no produjo una respuesta que se pueda verificar con los fragmentos. ') + 'Usa los Puntos clave y los fragmentos del PRONAM.</p>'
     }
