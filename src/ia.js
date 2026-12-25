@@ -67,17 +67,28 @@ function apoyoLexico(texto, fuente, umbral = 0.6) {
 const nums = t => (t.match(/\d+(?:[.,]\d+)?/g) || []).map(n => n.replace(',', '.'))
 const marca = /^\s*([-•*–]|\d+[.)])\s+/
 
-export function validar(crudo, frags, { umbral = 0.6 } = {}) {
+export function validar(crudo, frags, { umbral = 0.6, caso = '' } = {}) {
   const porId = Object.fromEntries(frags.map(f => [f.id, f]))
+  // En modo nube, los datos del caso también pueden citarse como [caso].
+  if (caso) porId.caso = { id: 'caso', texto: caso }
   const conocido = id => !!porId[id]
   const insuficiente = /no hay informaci[oó]n suficiente/i.test(crudo)
-  let lineas = crudo.split('\n').filter(l => marca.test(l))
-  // Si el modelo no usó viñetas, se revisa frase por frase.
-  if (!lineas.length) lineas = crudo.split(/\n+|(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡\[])/).map(l => l.trim()).filter(l => l.length > 8)
+  const lineas = []
+  if (crudo.split('\n').some(l => marca.test(l))) {
+    let seccion = ''
+    for (const raw of crudo.split('\n')) {
+      const h = raw.match(/^\s*#{1,4}\s+(.+?)\s*$/) || raw.match(/^\s*\*\*([^*]+)\*\*\s*:?\s*$/)
+      if (h) { seccion = h[1].replace(/[*:]+$/g, '').trim(); continue }
+      if (marca.test(raw)) lineas.push({ l: raw, seccion })
+    }
+  } else {
+    // Si el modelo no usó viñetas, se revisa frase por frase.
+    crudo.split(/\n+|(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡\[])/).map(x => x.trim()).filter(x => x.length > 8).forEach(l => lineas.push({ l, seccion: '' }))
+  }
   const items = []
   const notas = []
   let descartadas = 0
-  for (const l of lineas) {
+  for (const { l, seccion } of lineas) {
     if (/no hay informaci[oó]n suficiente/i.test(l)) continue
     const sinMarca = l.replace(marca, '').trim()
     if (/^los fragmentos no cubren/i.test(sinMarca)) { notas.push(sinMarca.replace(/\s*\[[^\]]+\]/g, '')); continue }
@@ -91,12 +102,12 @@ export function validar(crudo, frags, { umbral = 0.6 } = {}) {
       if (toks.length && toks.every(conocido)) citas.push(...toks)
     }
     const quitaIds = (m, x) => { const t = x.split(/[,;\s]+/).map(y => y.replace(/^id[:=]/i, '')).filter(Boolean); return t.length && t.every(conocido) ? '' : m }
-    const texto = l.replace(marca, '').replace(/\s*\[[^\]]+\]/g, '').replace(/\s*\(([^)]+)\)/g, quitaIds).replace(/\s+([.,;])/g, '$1').trim()
+    const texto = sinMarca.replace(/\s*\[[^\]]+\]/g, '').replace(/\s*\(([^)]+)\)/g, quitaIds).replace(/\s+([.,;])/g, '$1').trim()
     const fuente = [...new Set(citas)].map(id => porId[id].texto).join(' ').replace(/(\d),(\d)/g, '$1.$2')
     const numerosOk = nums(texto).every(n => new RegExp('(?<!\\d)' + n.replace('.', '\\.') + '(?!\\d)').test(fuente))
-    // Las dosis (número + unidad) deben aparecer tal cual en el fragmento citado.
+    // Las dosis (número + unidad) deben aparecer tal cual en la fuente citada.
     const dosisOk = [...texto.matchAll(/(\d+(?:[.,]\d+)?)\s*(mg|mcg|µg|ml|ui|g)\b/gi)].every(m => new RegExp('(?<!\\d)' + m[1].replace(',', '.').replace('.', '\\.') + '\\s*' + m[2] + '\\b', 'i').test(fuente))
-    if (citas.length && !malas && numerosOk && dosisOk && apoyoLexico(texto, fuente, umbral)) items.push({ texto, citas: [...new Set(citas)] })
+    if (citas.length && !malas && numerosOk && dosisOk && apoyoLexico(texto, fuente, umbral)) items.push({ texto, citas: [...new Set(citas)], seccion })
     else descartadas++
   }
   return { items, descartadas, insuficiente, notas }
