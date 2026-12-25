@@ -38,10 +38,10 @@ const SISTEMA = [
   'No escribas introducción ni cierre: solo los encabezados y las viñetas.'
 ].join(' ')
 
-function peticion(clave, mensaje) {
+function peticion(clave, mensaje, modelo) {
   if (PROVEEDOR === 'gemini') {
     return {
-      url: 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(MODELO) + ':generateContent',
+      url: 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(modelo) + ':generateContent',
       headers: { 'x-goog-api-key': clave, 'content-type': 'application/json' },
       body: { systemInstruction: { parts: [{ text: SISTEMA }] }, contents: [{ role: 'user', parts: [{ text: mensaje }] }], generationConfig: { maxOutputTokens: 8192, temperature: 0.2 } },
       leer: d => ((d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || []).filter(p => !p.thought).map(p => p.text || '').join('').trim()
@@ -51,14 +51,14 @@ function peticion(clave, mensaje) {
     return {
       url: 'https://api.groq.com/openai/v1/chat/completions',
       headers: { Authorization: 'Bearer ' + clave, 'content-type': 'application/json' },
-      body: { model: MODELO, max_tokens: 1800, temperature: 0.2, messages: [{ role: 'system', content: SISTEMA }, { role: 'user', content: mensaje }] },
+      body: { model: modelo, max_tokens: 1800, temperature: 0.2, messages: [{ role: 'system', content: SISTEMA }, { role: 'user', content: mensaje }] },
       leer: d => String((d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content) || '').trim()
     }
   }
   return {
     url: 'https://api.anthropic.com/v1/messages',
     headers: { 'x-api-key': clave, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-    body: { model: MODELO, max_tokens: 3000, thinking: { type: 'disabled' }, system: SISTEMA, messages: [{ role: 'user', content: mensaje }] },
+    body: { model: modelo, max_tokens: 3000, thinking: { type: 'disabled' }, system: SISTEMA, messages: [{ role: 'user', content: mensaje }] },
     leer: d => (d.content || []).filter(b => b.type === 'text').map(b => b.text).join('\n').trim()
   }
 }
@@ -81,15 +81,30 @@ export default async function handler(req, res) {
   const fragmentos = frags.map(f => 'FRAGMENTO [' + f.id + '] ' + String(f.tema || '').slice(0, 120) + ' (p. ' + String(f.pagina || '') + ')\n' + f.texto.slice(0, LIM_FRAGMENTO)).join('\n\n')
   const mensaje = 'CASO (datos del paciente, calculados por el sistema):\n' + caso + '\n\n' + fragmentos + '\n\nEscribe las viñetas.'
 
+  // Si el proveedor está saturado (503) o llegó al límite (429), se reintenta y se prueba un modelo de respaldo.
+  const respaldo = (process.env.MODELO_RESPALDO || (PROVEEDOR === 'gemini' ? 'gemini-3.5-flash-lite' : '')).split(',').map(x => x.trim()).filter(Boolean)
+  const modelos = [MODELO, ...respaldo.filter(x => x !== MODELO)]
+  const reintentable = estado => [429, 500, 502, 503, 504].includes(estado)
+  const esperar = ms => new Promise(ok => setTimeout(ok, ms))
+  let ultimo = 0
   try {
-    const p = peticion(clave, mensaje)
-    const r = await fetch(p.url, { method: 'POST', headers: p.headers, body: JSON.stringify(p.body) })
-    if (r.status === 429) return res.status(429).json({ error: 'Se alcanzó el límite del plan gratuito. Espera un minuto e inténtalo de nuevo.' })
-    if (!r.ok) {
-      console.error('Error del proveedor de IA (' + PROVEEDOR + '), estado', r.status)
-      return res.status(502).json({ error: 'El proveedor de IA (' + PROVEEDOR + ') respondió con un error (estado ' + r.status + ')', estado: r.status })
+    for (let i = 0; i < modelos.length; i++) {
+      const p = peticion(clave, mensaje, modelos[i])
+      const max = i === 0 ? 2 : 1
+      for (let k = 0; k < max; k++) {
+        const r = await fetch(p.url, { method: 'POST', headers: p.headers, body: JSON.stringify(p.body) })
+        if (r.ok) return res.status(200).json({ texto: p.leer(await r.json()), modelo: modelos[i] })
+        ultimo = r.status
+        console.error('Error del proveedor de IA (' + PROVEEDOR + ', ' + modelos[i] + '), estado', r.status)
+        if (!reintentable(ultimo)) break
+        if (k < max - 1) await esperar(1200)
+      }
+      // Un error de clave o de formato (400, 401, 403) no mejora con otro modelo; un 404 (nombre de modelo) sí.
+      if (!reintentable(ultimo) && ultimo !== 404) break
     }
-    return res.status(200).json({ texto: p.leer(await r.json()) })
+    if (ultimo === 429) return res.status(429).json({ error: 'Se alcanzó el límite del plan gratuito. Espera un minuto e inténtalo de nuevo.' })
+    if (ultimo === 503) return res.status(503).json({ error: 'El proveedor de IA está saturado en este momento (estado 503). Inténtalo de nuevo en unos segundos.' })
+    return res.status(502).json({ error: 'El proveedor de IA (' + PROVEEDOR + ') respondió con un error (estado ' + ultimo + ')', estado: ultimo })
   } catch (e) {
     console.error('No se pudo contactar al proveedor de IA')
     return res.status(502).json({ error: 'No se pudo contactar al proveedor de IA' })
