@@ -45,3 +45,4 @@ Fase inicial de diseño, desarrollo y evaluación del prototipo.
 8. Equipo de desarrollo
 
 Proyecto colaborativo MediGPC.
+Prototipo COMIA 2027
