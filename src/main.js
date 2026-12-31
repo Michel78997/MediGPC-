@@ -1,21 +1,69 @@
 import './style.css'
 
 document.querySelector('#app').innerHTML = `
-<header>
-  <div class="bar">
-    <div class="logo" aria-hidden="true">M</div>
-    <div><h1>MediGPC</h1><p>Asistente clínico de apoyo</p></div>
-    <span class="pill">Prototipo</span>
-  </div>
-</header>
+  <header class="top">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">
+      <img src="/mascota-avatar.png" alt="" width="44" height="44">
+      <span><strong>MediGPC</strong><small>Asistente clínico de apoyo</small></span>
+    </a>
+    <span id="estado" class="estado" role="status"></span>
+  </header>
 
-<main>
-  <section class="card intro">
-    <h2>Asistencia clínica basada en evidencia</h2>
-    <p>Herramienta de apoyo para profesionales de salud, diseñada para facilitar la consulta de Guías de Práctica Clínica en entornos con conectividad limitada.</p>
-  </section>
+  <main>
+    <section id="vista-inicio" class="vista">
+      <div class="hero">
+        <img class="hero-img" src="/mascota.png" alt="MediGPC, el asistente virtual, saluda con la mano" width="220" height="253">
+        <div class="burbuja">
+          <h1>¡Hola! Soy MediGPC</h1>
+          <p>Consulto protocolos clínicos oficiales y te muestro la página de donde sale cada dato. Elige un módulo para empezar.</p>
+        </div>
+      </div>
 
-  <section class="card">
+      <h2 class="sec">Módulos</h2>
+      <div class="modulos">
+        <a class="mod activo" href="#hipertension">
+          <span class="ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12C19 16.5 12 21 12 21z"/><path d="M6 12h3l1.5-3 3 6 1.5-3H18"/></svg></span>
+          <h3>Hipertensión arterial</h3>
+          <p>PRONAM 2026 · adultos</p>
+          <span class="tag ok">Disponible</span>
+        </a>
+        <div class="mod pronto" aria-disabled="true">
+          <span class="ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span>
+          <h3>Diabetes tipo 2</h3>
+          <p>En preparación</p>
+          <span class="tag">Próximamente</span>
+        </div>
+        <div class="mod pronto" aria-disabled="true">
+          <span class="ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg></span>
+          <h3>Síndrome metabólico</h3>
+          <p>En preparación</p>
+          <span class="tag">Próximamente</span>
+        </div>
+        <div class="mod pronto" aria-disabled="true">
+          <span class="ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4c3 0 5 3 5 7s-2 9-6 9c-3 0-3-3-5-3s-4-2-4-5 3-8 10-8z"/></svg></span>
+          <h3>Enfermedad renal crónica</h3>
+          <p>En preparación</p>
+          <span class="tag">Próximamente</span>
+        </div>
+      </div>
+
+      <h2 class="sec">Dos modos de uso</h2>
+      <div class="duo">
+        <div class="card modo">
+          <h3>Con internet</h3>
+          <p>La IA redacta un resumen estructurado del caso. Cada frase cita el protocolo, y un verificador descarta lo que no pueda respaldar.</p>
+        </div>
+        <div class="card modo">
+          <h3>Sin internet</h3>
+          <p>Clasificación, señales de alarma y puntos clave con su página, para emergencias y unidades con poca conectividad.</p>
+        </div>
+      </div>
+      <p class="disclaimer">MediGPC es un prototipo de apoyo a la decisión clínica. No sustituye la valoración ni el juicio del profesional de salud. Esta versión recupera fragmentos del PRONAM con reglas básicas y todavía no usa un modelo de IA. Usa solo datos de pacientes simulados.</p>
+    </section>
+
+    <section id="vista-modulo" class="vista" hidden>
+      <a class="volver" href="#inicio">← Inicio</a>
+      <section class="card">
     <h2>Evaluación del paciente</h2>
     <p class="sub">Módulo inicial: hipertensión arterial en adultos</p>
     <form id="f" novalidate>
@@ -53,16 +101,15 @@ document.querySelector('#app').innerHTML = `
       <button class="clear" type="button" id="limpiar">Limpiar formulario</button>
     </form>
   </section>
-
-  <section class="card result" aria-live="polite">
+      <section class="card result" aria-live="polite">
     <h2>Resultados</h2>
     <div id="out"><p class="empty">Captura los datos del paciente y presiona “Evaluar información clínica”.</p></div>
   </section>
+      <p class="disclaimer">MediGPC es un prototipo de apoyo a la decisión clínica. No sustituye la valoración ni el juicio del profesional de salud. Esta versión recupera fragmentos del PRONAM con reglas básicas y todavía no usa un modelo de IA. Usa solo datos de pacientes simulados.</p>
+    </section>
+  </main>
 
-  <p class="disclaimer">MediGPC es un prototipo de apoyo a la decisión clínica. No sustituye la valoración ni el juicio del profesional de salud. Esta versión recupera fragmentos del PRONAM con reglas básicas y todavía no usa un modelo de IA. Usa solo datos de pacientes simulados.</p>
-</main>
-
-<footer>MediGPC · Prototipo COMIA 2027</footer>
+  <footer>MediGPC · Prototipo COMIA 2027</footer>
 `
 
 import pronam from './data/pronam.json'
@@ -74,7 +121,7 @@ const $ = id => document.getElementById(id)
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
 let ULTIMO = null
-const pag = f => 'PRONAM p. ' + f.pagina_impresa + ' (PDF ' + f.pagina_pdf + ')'
+const pag = f => (f.doc_corto || 'PRONAM') + ' p. ' + f.pagina_impresa + ' (PDF ' + f.pagina_pdf + ')'
 
 // Alarmas basadas en los criterios de emergencia hipertensiva del PRONAM (p. 13)
 const ALARMAS = [
@@ -191,13 +238,13 @@ function evaluar() {
     if (puntos.length) {
       H.push('<h3>Puntos clave del PRONAM para este caso</h3>')
       H.push('<p class="small">Frases textuales del documento, elegidas automáticamente por relevancia. No son un resumen generado: cada una aparece tal cual en el PRONAM. Funciona sin internet y sin IA.</p>')
-      H.push('<ul>' + puntos.map(p => '<li>“' + esc(p.texto) + '” <span class="small">(PRONAM p. ' + p.pagina + (p.figura ? ', incluye figura transcrita' : '') + ')</span></li>').join('') + '</ul>')
+      H.push('<ul>' + puntos.map(p => '<li>“' + esc(p.texto) + '” <span class="small">(' + (p.doc || 'PRONAM') + ' p. ' + p.pagina + (p.figura ? ', incluye figura transcrita' : '') + ')</span></li>').join('') + '</ul>')
     }
   }
   if (ULTIMO) {
-    H.push('<h3>Resumen con IA</h3>')
+    H.push('<div class="asistente"><img src="/mascota-avatar.png" alt="" width="56" height="56" id="avatarIA"><div><h3>Resumen con IA</h3><p class="small">Asistente MediGPC</p></div></div>')
     H.push('<p class="small">Con internet, un modelo de Claude redacta un resumen usando solo los fragmentos del PRONAM de abajo. Cada frase debe citar un fragmento y el sistema descarta lo que no pueda verificar. <strong>En modo nube el caso se envía a un servidor: usa solo datos de pacientes simulados.</strong> Sin internet, usa los Puntos clave de arriba o el modo local experimental.</p>')
-    H.push('<label for="motorIA">Motor</label><select id="motorIA"><option value="nube">Nube: Claude (requiere internet)</option><option value="local">Local en el dispositivo (experimental)</option></select>')
+    H.push('<label for="motorIA">Motor</label><select id="motorIA"><option value="nube">Nube: Claude (requiere internet)</option><option value="local">Local en el dispositivo (experimental, poco confiable)</option></select>')
     H.push('<div id="cajaNube"><label for="codigoIA">Código de acceso</label><input id="codigoIA" type="password" autocomplete="off" placeholder="Código de acceso"></div>')
     H.push('<div id="cajaLocal" hidden><label for="modeloIA">Modelo local</label><select id="modeloIA">' + MODELOS.map(m => '<option value="' + m.clave + '"' + (m.clave === 'equilibrado' ? ' selected' : '') + '>' + m.etiqueta + '</option>').join('') + '</select></div>')
     H.push('<button type="button" class="clear" id="btnIA">Generar resumen con IA</button><p class="small" id="iaEstado"></p><div id="iaOut"></div>')
@@ -222,7 +269,8 @@ function evaluar() {
     bIA.addEventListener('click', ejecutarIA)
     const mot = $('motorIA'), cod = $('codigoIA')
     const ajusta = () => { $('cajaNube').hidden = mot.value !== 'nube'; $('cajaLocal').hidden = mot.value === 'nube' }
-    mot.value = navigator.onLine ? 'nube' : 'local'
+    mot.value = 'nube'
+    if (!navigator.onLine) $('iaEstado').textContent = 'Sin conexión: el resumen con IA necesita internet. Usa los Puntos clave de arriba, que funcionan sin conexión.'
     mot.addEventListener('change', ajusta)
     try { cod.value = localStorage.getItem('medigpc_codigo') || '' } catch (e) {}
     cod.addEventListener('input', () => { try { localStorage.setItem('medigpc_codigo', cod.value) } catch (e) {} })
@@ -236,6 +284,8 @@ async function ejecutarIA() {
   const nube = $('motorIA').value === 'nube'
   btn.disabled = true
   sal.innerHTML = ''
+  const av = $('avatarIA')
+  if (av) av.classList.add('pensando')
   try {
     const usados = nube ? ULTIMO.frags : ULTIMO.frags.slice(0, 4)
     let crudo
@@ -256,7 +306,7 @@ async function ejecutarIA() {
     if (v.items.length) {
       const grupos = []
       v.items.forEach(i => { let g = grupos.find(x => x.t === i.seccion); if (!g) { g = { t: i.seccion, it: [] }; grupos.push(g) } g.it.push(i) })
-      const fuente = id => id === 'caso' ? 'datos del caso' : 'PRONAM p. ' + FR.find(x => x.id === id).pagina_impresa
+      const fuente = id => id === 'caso' ? 'datos del caso' : (FR.find(x => x.id === id).doc_corto || 'PRONAM') + ' p. ' + FR.find(x => x.id === id).pagina_impresa
       h += grupos.map(g => (g.t ? '<h4 style="margin:18px 0 4px;color:var(--title);font-size:17px">' + esc(g.t) + '</h4>' : '') + '<ul>' + g.it.map(i => '<li>' + esc(i.texto) + ' <span class="small">(' + i.citas.map(fuente).join('; ') + ')</span></li>').join('') + '</ul>').join('')
     } else {
       h += '<p class="empty">' + (v.insuficiente ? 'El modelo indicó que los fragmentos no bastan para resumir este caso. ' : 'El modelo no produjo una respuesta que se pueda verificar con los fragmentos. ') + 'Usa los Puntos clave y los fragmentos del PRONAM.</p>'
@@ -269,6 +319,7 @@ async function ejecutarIA() {
     est.textContent = 'No se pudo generar el resumen: ' + (e && e.message ? e.message : e) + '. La app sigue funcionando con los Puntos clave y los fragmentos del PRONAM.'
   } finally {
     btn.disabled = false
+    if (av) av.classList.remove('pensando')
   }
 }
 
@@ -277,6 +328,28 @@ $('limpiar').addEventListener('click', () => {
   $('f').reset()
   $('out').innerHTML = '<p class="empty">Captura los datos del paciente y presiona “Evaluar información clínica”.</p>'
 })
+
+
+// Navegación entre la pantalla de inicio y los módulos
+function ruta() {
+  const enModulo = location.hash === '#hipertension'
+  $('vista-inicio').hidden = enModulo
+  $('vista-modulo').hidden = !enModulo
+  window.scrollTo(0, 0)
+}
+window.addEventListener('hashchange', ruta)
+ruta()
+
+// Indicador de conexión
+function estado() {
+  const e = $('estado')
+  const on = navigator.onLine
+  e.textContent = on ? 'Con conexión · IA disponible' : 'Sin conexión · puntos clave'
+  e.className = 'estado ' + (on ? 'on' : 'off')
+}
+window.addEventListener('online', estado)
+window.addEventListener('offline', estado)
+estado()
 
 // Guardar la app para uso sin internet (solo en la versión publicada)
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
