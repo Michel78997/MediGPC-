@@ -42,5 +42,5 @@ export function extraer({ consulta, extra = '', frags, forzar = [], max = 5 }) {
   }
   // Si ninguna frase coincide con el texto capturado, se muestran las primeras frases de los fragmentos elegidos por regla.
   if (!out.length) frags.slice(0, 3).forEach(f => todas.filter(x => x.f.id === f.id).slice(0, 2).forEach(tomar))
-  return out.map(o => ({ texto: o.t, pagina: o.f.pagina_impresa, id: o.f.id, figura: o.f.origen !== 'texto del PDF' }))
+  return out.map(o => ({ texto: o.t, pagina: o.f.pagina_impresa, id: o.f.id, doc: o.f.doc_corto || 'PRONAM', figura: o.f.origen !== 'texto del PDF' }))
 }
