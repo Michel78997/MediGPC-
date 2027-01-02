@@ -13,7 +13,6 @@ document.querySelector('#app').innerHTML = `
     <section id="vista-inicio" class="vista">
       <div class="hero">
         <img class="hero-img" src="/asistente.svg" alt="MediGPC, el asistente virtual, saluda con la mano" width="220" height="270">
-        alt="MediGPC, el asistente virtual, saluda con la mano" width="220" height="253">
         <div class="burbuja">
           <h1>¡Hola! Soy MediGPC</h1>
           <p>Consulto protocolos clínicos oficiales y te muestro la página de donde sale cada dato. Elige un módulo para empezar.</p>
